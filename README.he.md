@@ -112,7 +112,7 @@ Feedback.toast.success('נמחק');
 
 - **`menu`** מחזיר גם `0`, `''` ו־`false` כשזה ה־`value`. לזיהוי ביטול בודקים `null` — לא כותבים `if (result)`.
 - **`prompt` עם `type: 'number'`** ו**שדות `number` בטופס** חולקים כלל אחד: ריק → `undefined`; מספר סופי → `number`; `NaN` / `Infinity` → `undefined`.
-- **שדות `checkbox` בטופס** תמיד `true` או `false`.
+- **שדות `checkbox` בטופס** מוצגים כמתג. הערך תמיד `true` או `false`.
 - **שדות `select` בלי `default`** מתחילים בשורה ריקה, לא באופציה הראשונה.
 - כל שאר סוגי השדות מחזירים מחרוזת (או `''`). הערכים תמיד פרימיטיבים — אף פעם לא `File`.
 - **`closeAll`** כשהסגירה כבר רצה משאיר את הערך שנבחר: אישור לא נהפך לביטול. דיאלוג חדש מחכה לסיום אנימציית הסגירה.
@@ -210,7 +210,7 @@ const profile = await Feedback.form({
 | `label` | התווית הגלויה. |
 | `type` | `text` (ברירת מחדל), `password`, `email`, `tel`, `url`, `search`, `number`, `textarea`, `select`, `checkbox`. |
 | `required` | ולידציית חובה נייטיב. |
-| `default` | ערך התחלתי. ב־`checkbox`, ערך truthy = מסומן. |
+| `default` | ערך התחלתי. ב־`checkbox`, ערך truthy = המתג דולק. |
 | `placeholder` | טקסט placeholder. |
 | `min` / `max` / `step` | מגבלות נייטיב. |
 | `options` | ל־`select`: מחרוזות (משמשות גם כ־value וגם כטקסט) או `{ value, text }`. |

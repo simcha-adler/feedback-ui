@@ -785,7 +785,7 @@ const DialogManager = {
             vars,
             urgent,
             buildContent(root) {
-                const formEl = fbEl('form', { id: 'fb-dynamic-form', novalidate: true });
+                const formEl = fbEl('form', { id: 'fb-dynamic-form', className: 'fb-form', novalidate: true });
                 fields.forEach((field, index) => {
                     const name = DialogManager.fieldName(field.name);
                     const type = DialogManager.fieldType(field.type, FORM_FIELD_TYPES);
@@ -795,7 +795,7 @@ const DialogManager = {
 
                     if (type === 'checkbox') {
                         const input = fbEl('input', {
-                            className: 'fb-form-checkbox',
+                            className: 'fb-form-switch-input',
                             id,
                             name,
                             type: 'checkbox',
@@ -803,13 +803,19 @@ const DialogManager = {
                             autofocus,
                         });
                         input.checked = !!field.default;
-                        formEl.append(fbEl('div', { className: 'fb-form-group fb-form-group-checkbox' }, [
-                            fbEl('label', { for: id }, [input, document.createTextNode(field.label ?? '')]),
+                        formEl.append(fbEl('div', { className: 'fb-form-field' }, [
+                            fbEl('label', { className: 'fb-form-switch', for: id }, [
+                                fbEl('span', { className: 'fb-form-label', text: field.label ?? '' }),
+                                fbEl('span', { className: 'fb-form-switch-control' }, [
+                                    input,
+                                    fbEl('span', { className: 'fb-form-switch-track', 'aria-hidden': 'true' }),
+                                ]),
+                            ]),
                         ]));
                         return;
                     }
 
-                    const label = fbEl('label', { for: id, text: field.label });
+                    const label = fbEl('label', { className: 'fb-form-label', for: id, text: field.label });
                     /** @type {HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement} */
                     let control;
                     if (type === 'textarea') {
@@ -857,7 +863,7 @@ const DialogManager = {
                         if (field.placeholder !== undefined) control.setAttribute('placeholder', String(field.placeholder));
                         DialogManager.applyInputLimits(control, field);
                     }
-                    formEl.append(fbEl('div', { className: 'fb-form-group' }, [label, control]));
+                    formEl.append(fbEl('div', { className: 'fb-form-field' }, [label, control]));
                 });
                 formEl.append(fbEl('div', { className: 'fb-dialog-buttons' }, [
                     fbEl('button', {

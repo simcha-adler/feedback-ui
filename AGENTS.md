@@ -18,7 +18,7 @@
 | `src/feedback.locales.d.ts` | טיפוסי הקטלוג. מועתק ל־`dist/` |
 | `src/feedback.internal.d.ts` | טיפוסי פנים ל־JSDoc בלבד. לא מפורסם |
 | `src/feedback.iife.js` | `globalThis.Feedback = Feedback` ל־IIFE |
-| `scripts/build.js` | ESM + IIFE ממוזער + CSS ממוזער + העתקת d.ts + העתקת locales |
+| `scripts/build.js` | ESM לא ממוזער + IIFE ממוזער + CSS ממוזער + העתקת d.ts + העתקת locales |
 | `demo/` | דמו ללקוח. טוען **dist** (CSS + IIFE), לא src |
 | `docs/בדיקות.md` | תרחישי חוזה ידניים מול הדמו |
 | `dist/` | פלט בילד, בגיט. `package.json` מפרסם רק אותו |
@@ -74,7 +74,7 @@ Feedback.* → DialogManager.* → createDialog → Promise
 - `menu`: `0` / `''` / `false` הם ערכים חוקיים. אסור לבדוק `if (item.value)` כדי להחליט אם להחזיר. רק `Object.hasOwn(item, 'value')`.
 - `coerceFieldValue`: רק פרימיטיבים. `checkbox` → `raw === 'true'` (boolean). `number` ריק/`null` → `undefined`; `Number` סופי → number; אחרת `undefined`. שאר טיפוס מותר → מחרוזת (או `''`). אין `File`.
 - `prompt` עם `type: 'number'` משתמש באותו coerce.
-- `field.type` / `prompt.type`: רשימה סגורה. חסר = `text`. אחר (`file`, `date`, …) → `throw` בבניית הטופס/הדיאלוג, לפני `showModal` (דוחה את ה־Promise, כמו `name`). form: `text` `password` `email` `tel` `url` `search` `number` `textarea` `select` `checkbox`. prompt: בלי `textarea`/`select`/`checkbox`.
+- `field.type` / `prompt.type`: רשימה סגורה. חסר = `text`. אחר (`file`, `date`, …) → `throw` בבניית הטופס/הדיאלוג, לפני `showModal` (דוחה את ה־Promise, כמו `name`). form: `text` `password` `email` `tel` `url` `search` `number` `textarea` `select` `checkbox`. prompt: בלי `textarea`/`select`/`checkbox`. `checkbox` מוצג כמתג; הערך נשאר boolean.
 - `field.name` חייב `/^[A-Za-z_][A-Za-z0-9_-]*$/` — אחרת `throw`. לא לשנות את ה־regex בלי אישור.
 - כפתור: מחרוזת או `{ text, theme? }`. `convertBtn`: מחרוזת → `{ text, theme: '' }`. `theme` ריק → מחלקה `fb-btn-primary`. ביטול בלי theme → `secondary`.
 - `role`: `alert`/`confirm` = `alertdialog`; השאר `dialog`.
@@ -120,7 +120,7 @@ Feedback.* → DialogManager.* → createDialog → Promise
 npm run build
 ```
 
-esbuild: `src/feedback.js` → `dist/feedback.js` (esm minify + sourcemap), `src/feedback.iife.js` → `dist/feedback.min.js` (iife minify + sourcemap), `src/feedback.css` → `dist/feedback.css` (minify), העתקת d.ts + `feedback.locales.js` / `.d.ts` (בלי minify).
+esbuild: `src/feedback.js` → `dist/feedback.js` (esm, בלי minify ובלי sourcemap — ל־`import`), `src/feedback.iife.js` → `dist/feedback.min.js` (iife minify + sourcemap — לתגית סקריפט), `src/feedback.css` → `dist/feedback.css` (minify, קובץ אחד), העתקת d.ts + `feedback.locales.js` / `.d.ts` (בלי minify).
 
 אין Vitest/Playwright. אימות: `npm run build`, שרת סטטי משורש הריפו, דפדפן על `/demo/`. רשימת תרחישי חוזה: `docs/בדיקות.md`. אחרי שינוי בחוזה/תור/טוסט/escaping — לעבור על הרשימה, כולל LTR וערכת נושא בדמו.
 

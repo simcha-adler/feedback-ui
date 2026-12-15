@@ -112,7 +112,7 @@ Details worth knowing:
 
 - **`menu`** returns `0`, `''` and `false` when those are the `value`. Check for `null` to detect cancel — don't write `if (result)`.
 - **`prompt` with `type: 'number'`** and **`number` form fields** share one rule: empty → `undefined`; a finite number → `number`; `NaN` / `Infinity` → `undefined`.
-- **`checkbox` form fields** are always `true` or `false`.
+- **`checkbox` form fields** are shown as a switch. The value is always `true` or `false`.
 - **`select` form fields** without a `default` start on an empty row, not on the first option.
 - All other field types return a string (or `''`). Values are always primitives — never `File`.
 - **`closeAll`** while a close is already running keeps the chosen value: a confirm is not turned into a cancel. A new dialog waits for the closing animation.
@@ -210,7 +210,7 @@ const profile = await Feedback.form({
 | `label` | Visible label. |
 | `type` | `text` (default), `password`, `email`, `tel`, `url`, `search`, `number`, `textarea`, `select`, `checkbox`. |
 | `required` | Native required validation. |
-| `default` | Initial value. For `checkbox`, a truthy value means checked. |
+| `default` | Initial value. For `checkbox`, a truthy value means the switch is on. |
 | `placeholder` | Placeholder text. |
 | `min` / `max` / `step` | Native constraints. |
 | `options` | For `select`: strings (used as both value and text) or `{ value, text }`. |

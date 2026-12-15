@@ -270,7 +270,7 @@ export type feedbackField = {
      * `text` (ברירת מחדל), `password`, `email`, `tel`, `url`, `search`,
      * `number`, `textarea`, `select`, `checkbox`. אחר (`file`, `date`, …) → throw
      * בבניית הטופס, לפני `showModal` (דוחה את ה־Promise, כמו `name` לא חוקי).
-     * checkbox: `default` truthy → מסומן; בתוצאה תמיד `true` / `false` (גם בלי סימון).
+     * checkbox: מוצג כמתג; ה־input נשאר `checkbox`. `default` truthy → דולק; בתוצאה תמיד `true` / `false` (גם בלי סימון).
      * number: ריק/`null` → `undefined`; מספר סופי → `number`; אחרת (`NaN`/`Infinity`) → `undefined`.
      * select בלי `default`: שורה ריקה נבחרת (לא האופציה הראשונה).
      * שאר המותרים: מחרוזת (או `''`). תמיד פרימיטיב — לא `File`.

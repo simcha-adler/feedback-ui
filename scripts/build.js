@@ -1,15 +1,16 @@
 import * as esbuild from 'esbuild';
-import { copyFile, mkdir } from 'node:fs/promises';
+import { copyFile, mkdir, rm } from 'node:fs/promises';
 
 await mkdir('dist', { recursive: true });
+await rm('dist/feedback.js.map', { force: true });
 
 await Promise.all([
     esbuild.build({
         entryPoints: ['src/feedback.js'],
         bundle: true,
         format: 'esm',
-        minify: true,
-        sourcemap: true,
+        minify: false,
+        sourcemap: false,
         outfile: 'dist/feedback.js',
         target: ['es2022'],
     }),

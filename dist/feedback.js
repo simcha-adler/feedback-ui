@@ -1,2 +1,1114 @@
-var $={closeDialog:"\u05E1\u05D2\u05D5\u05E8 \u05D7\u05DC\u05D5\u05DF",closeToast:"\u05E1\u05D2\u05D5\u05E8",ok:"\u05D0\u05D9\u05E9\u05D5\u05E8",cancel:"\u05D1\u05D9\u05D8\u05D5\u05DC",save:"\u05E9\u05DE\u05D5\u05E8",alertTitle:"\u05D4\u05D5\u05D3\u05E2\u05D4",confirmTitle:"\u05D0\u05D9\u05E9\u05D5\u05E8 \u05E0\u05D3\u05E8\u05E9",menuTitle:"\u05D1\u05D7\u05E8 \u05E4\u05E2\u05D5\u05DC\u05D4",inputTitle:"\u05D4\u05D6\u05E0\u05EA \u05E0\u05EA\u05D5\u05E0\u05D9\u05DD",promptPlaceholder:"\u05D4\u05E7\u05DC\u05D3 \u05DB\u05D0\u05DF...",selectorTitle:"\u05D1\u05D7\u05E8 \u05D0\u05E4\u05E9\u05E8\u05D5\u05EA",selectorSearch:"\u05D7\u05D9\u05E4\u05D5\u05E9 \u05D1\u05E8\u05E9\u05D9\u05DE\u05D4...",selectorEmpty:"\u05D0\u05D9\u05DF \u05E4\u05E8\u05D9\u05D8\u05D9\u05DD",selectorNoResults:"\u05D0\u05D9\u05DF \u05EA\u05D5\u05E6\u05D0\u05D5\u05EA",selectorList:"\u05E8\u05E9\u05D9\u05DE\u05EA \u05D0\u05E4\u05E9\u05E8\u05D5\u05D9\u05D5\u05EA",validationRequired:"\u05D9\u05E9 \u05DC\u05DE\u05DC\u05D0 \u05D0\u05EA \u05D4\u05E9\u05D3\u05D4",validationType:"\u05D4\u05E2\u05E8\u05DA \u05D0\u05D9\u05E0\u05D5 \u05D1\u05E4\u05D5\u05E8\u05DE\u05D8 \u05D4\u05E0\u05DB\u05D5\u05DF",validationMin:"\u05D4\u05E2\u05E8\u05DA \u05E7\u05D8\u05DF \u05DE\u05D4\u05DE\u05D9\u05E0\u05D9\u05DE\u05D5\u05DD",validationMax:"\u05D4\u05E2\u05E8\u05DA \u05D2\u05D3\u05D5\u05DC \u05DE\u05D4\u05DE\u05E7\u05E1\u05D9\u05DE\u05D5\u05DD",validationStep:"\u05D4\u05E2\u05E8\u05DA \u05D0\u05D9\u05E0\u05D5 \u05EA\u05D5\u05D0\u05DD \u05DC\u05E6\u05E2\u05D3\u05D9\u05DD \u05D4\u05DE\u05D5\u05EA\u05E8\u05D9\u05DD",validationTooShort:"\u05D4\u05D8\u05E7\u05E1\u05D8 \u05E7\u05E6\u05E8 \u05DE\u05D3\u05D9",validationTooLong:"\u05D4\u05D8\u05E7\u05E1\u05D8 \u05D0\u05E8\u05D5\u05DA \u05DE\u05D3\u05D9",validationPattern:"\u05D4\u05E2\u05E8\u05DA \u05D0\u05D9\u05E0\u05D5 \u05EA\u05D5\u05D0\u05DD \u05DC\u05EA\u05D1\u05E0\u05D9\u05EA"},j={closeDialog:"Close dialog",closeToast:"Close",ok:"OK",cancel:"Cancel",save:"Save",alertTitle:"Message",confirmTitle:"Confirmation required",menuTitle:"Choose an action",inputTitle:"Enter data",promptPlaceholder:"Type here...",selectorTitle:"Choose an option",selectorSearch:"Search the list...",selectorEmpty:"No items",selectorNoResults:"No results",selectorList:"Options list",validationRequired:"Please fill in this field",validationType:"The value is not in the correct format",validationMin:"The value is below the minimum",validationMax:"The value is above the maximum",validationStep:"The value does not match the allowed steps",validationTooShort:"The text is too short",validationTooLong:"The text is too long",validationPattern:"The value does not match the pattern"},D={he:$,en:j};var d={...D.he};function z(e){if(e==="he"||e==="en"){d={...D[e]};return}if(e&&typeof e=="object"){let t={...D.he};for(let o of Object.keys(D.he))typeof e[o]=="string"&&(t[o]=e[o]);d=t;return}throw new Error("Feedback: invalid locale")}function W(){return{...d}}var _=["top-start","top-center","top-end","bottom-start","bottom-center","bottom-end"],M="bottom-center";function H(e){if(!_.includes(e))throw new Error("Feedback: invalid toast position");M=e;let t=document.getElementById(A);t&&N.applyPosition(t)}function Q(){return M}var R={saved:null,scrollbarSide(){let e=document.documentElement,t=window.innerWidth-e.clientWidth;if(t<=0)return null;let o=parseFloat(getComputedStyle(e).borderLeftWidth)||0;return e.clientLeft-o>=t/2?"left":"right"},lock(){if(this.saved)return;let e=document.documentElement,t=window.innerWidth-e.clientWidth,o=t>0?this.scrollbarSide():null;this.saved={overflow:e.style.overflow,paddingLeft:e.style.paddingLeft,paddingRight:e.style.paddingRight},e.style.overflow="hidden",o==="left"?e.style.paddingLeft=`${t}px`:o==="right"&&(e.style.paddingRight=`${t}px`)},unlock(){if(!this.saved)return;let e=document.documentElement;e.style.overflow=this.saved.overflow,e.style.paddingLeft=this.saved.paddingLeft,e.style.paddingRight=this.saved.paddingRight,this.saved=null}},V={queue:[],isProcessing:!1,push(e,t){t?(this.parkOpen(),this.queue.unshift(e)):this.queue.push(e),this.processQueue()},parkOpen(){let e=document.querySelector("dialog.fb-dialog[open]");!e||e.classList.contains("fb-closing")||(N.releaseFrom(e),e.classList.remove("fb-opening","fb-note"),e.close(),e.remove(),this.queue.unshift(e),this.isProcessing=!1)},processQueue(){if(!this.isProcessing&&this.queue.length>0){let e=this.queue.shift();if(!e)return;this.isProcessing=!0,e.classList.add("fb-opening");try{document.body.appendChild(e),e.showModal()}catch{N.releaseFrom(e),e.remove(),typeof e._fbShowFailed=="function"&&e._fbShowFailed(),this.dialogDeleted();return}R.lock(),N.promote(),e._fbShown?.()}},dialogDeleted(){this.isProcessing=!1,this.processQueue(),this.isProcessing||(R.unlock(),N.promote())},closeAll(){let e=this.queue.splice(0);for(let o of e)o._fbAbort?.();document.querySelector("dialog.fb-dialog[open]")?._fbForceClose?.()}};function s(e,t={},o=[]){let a=document.createElement(e);for(let[l,b]of Object.entries(t))b==null||b===!1||(l==="className"?a.className=b:l==="text"?a.textContent=String(b):typeof b=="boolean"?b&&a.setAttribute(l,""):a.setAttribute(l,String(b)));for(let l of o)l!=null&&l!==!1&&a.append(l);return a}function C(e,t,o=""){return e.querySelector(t+o)}function F(e,t,o=""){return e.querySelectorAll(t+o)}var Z=Object.freeze(["text","password","email","tel","url","search","number","textarea","select","checkbox"]),Y=Object.freeze(["text","password","email","tel","url","search","number"]),i={convertBtn(e){return e instanceof Object?e:{text:e,theme:""}},btnClass(e,t=""){return`fb-btn fb-dialog-btn fb-btn-${e||"primary"}${t?` ${t}`:""}`},cssTimeToMs(e){let t=String(e||"").trim().split(",")[0].trim()||"0.2s",o=parseFloat(t);return Number.isNaN(o)?200:t.endsWith("ms")?o:t.endsWith("s")?o*1e3:200},durationMs(e){return i.cssTimeToMs(getComputedStyle(e).getPropertyValue("--fb-duration").trim()||"0.2s")},applyConstraintMessage(e){e.setCustomValidity("");let t=e.validity;t.valid||(t.valueMissing?e.setCustomValidity(d.validationRequired):t.typeMismatch?e.setCustomValidity(d.validationType):t.rangeUnderflow?e.setCustomValidity(d.validationMin):t.rangeOverflow?e.setCustomValidity(d.validationMax):t.stepMismatch?e.setCustomValidity(d.validationStep):t.tooShort?e.setCustomValidity(d.validationTooShort):t.tooLong?e.setCustomValidity(d.validationTooLong):t.patternMismatch?e.setCustomValidity(d.validationPattern):e.setCustomValidity(d.validationType))},reportFormValidity(e){for(let t of e.elements)(t instanceof HTMLInputElement||t instanceof HTMLTextAreaElement||t instanceof HTMLSelectElement)&&i.applyConstraintMessage(t);return e.reportValidity()},selectOption(e){return typeof e=="string"?{value:e,text:e}:{value:e.value,text:e.text}},coerceFieldValue(e,t){let o=e.type||"text";if(o==="checkbox")return t==="true";if(o==="number"){if(t===null||t==="")return;let a=Number(t);return Number.isFinite(a)?a:void 0}return typeof t=="string"?t:""},fieldName(e){if(typeof e!="string"||!/^[A-Za-z_][A-Za-z0-9_-]*$/.test(e))throw new Error(`Feedback: \u05E9\u05DD \u05E9\u05D3\u05D4 \u05DC\u05D0 \u05EA\u05E7\u05D9\u05DF: ${JSON.stringify(e)}`);return e},fieldType(e,t){let o=e==null||e===""?"text":e;if(typeof o!="string"||!t.includes(o))throw new Error(`Feedback: \u05E1\u05D5\u05D2 \u05E9\u05D3\u05D4 \u05DC\u05D0 \u05EA\u05E7\u05D9\u05DF: ${JSON.stringify(e)}`);return o},applyInputLimits(e,t){t.min!==void 0&&e.setAttribute("min",String(t.min)),t.max!==void 0&&e.setAttribute("max",String(t.max)),t.step!==void 0&&e.setAttribute("step",String(t.step))},normalizeDialogVars(e){if(e==null)return[];if(typeof e!="object"||Array.isArray(e))throw new Error("Feedback: invalid dialog vars");let t=[];for(let[o,a]of Object.entries(e)){if(!/^--[A-Za-z_][A-Za-z0-9_-]*$/.test(o))throw new Error("Feedback: invalid CSS variable");if(a!=null){if(typeof a!="string")throw new Error("Feedback: invalid CSS variable");t.push([o,a])}}return t},createDialog(e){let{title:t,message:o,buildContent:a,onRender:l,role:b="dialog",size:E}=e,u=Object.hasOwn(e,"dismissValue")?e.dismissValue:null,x=e.closeOnBackdrop===!0,v=i.normalizeDialogVars(e.vars);return new Promise((m,c)=>{let n=document.createElement("dialog");n.className="fb-container fb-dialog fb-opening",x&&n.classList.add("fb-close-on-backdrop"),(E==="sm"||E==="lg")&&n.classList.add(`fb-dialog-${E}`);for(let[r,y]of v)n.style.setProperty(r,y);n.setAttribute("role",b),t&&n.setAttribute("aria-labelledby","fb-dialog-title"),o&&n.setAttribute("aria-describedby","fb-dialog-message");let h=s("div",{className:"fb-dialog-header"});t&&h.append(s("h3",{id:"fb-dialog-title",className:"fb-dialog-title",text:t})),h.append(s("button",{type:"button",className:"fb-dialog-close","aria-label":d.closeDialog},[s("span",{className:"fb-dialog-close-icon","aria-hidden":"true",text:"\xD7"})]));let g=s("div",{className:"fb-dialog-box"},[h]);o&&g.append(s("p",{id:"fb-dialog-message",className:"fb-dialog-message",text:o}));let T=s("div",{className:"fb-dialog-dynamic-content"});a&&a(T),g.append(T),n.append(g);let p=!1,L=r=>{p||(p=!0,n.classList.remove("fb-note","fb-opening"),n.classList.add("fb-closing"),setTimeout(()=>{N.releaseFrom(n),n.close(),n.remove(),V.dialogDeleted(),m(r)},i.durationMs(n)))};n._fbShowFailed=()=>{p||(p=!0,c(new Error("Feedback: failed to show dialog")))},n._fbAbort=()=>{p||(p=!0,m(u))},n._fbForceClose=()=>L(u),n._fbShown=()=>{n._fbRendered||(n._fbRendered=!0,l&&l(n,L))},C(n,"button",".fb-dialog-close").onclick=()=>L(u);let f=!1;n.addEventListener("pointerdown",r=>{f=r.button===0&&r.target===n}),n.addEventListener("pointerup",r=>{let y=f;if(f=!1,!(!y||r.button!==0||r.target!==n)){if(x){L(u);return}n.classList.remove("fb-opening","fb-note"),n.offsetWidth,n.classList.add("fb-note")}}),n.addEventListener("pointercancel",()=>{f=!1}),n.querySelector(".fb-dialog-box").addEventListener("animationend",r=>{r.target===r.currentTarget&&(n.classList.remove("fb-opening"),n.classList.contains("fb-note")&&n.classList.remove("fb-note"))}),n.addEventListener("cancel",r=>{r.preventDefault(),L(u)}),n.addEventListener("keydown",r=>{r.key==="Enter"&&r.repeat&&(r.preventDefault(),r.stopPropagation())},!0),V.push(n,e.urgent===!0)})},alert({message:e,title:t=d.alertTitle,btn:o=d.ok,size:a,closeOnBackdrop:l,vars:b,urgent:E}){return o=i.convertBtn(o),i.createDialog({title:t,message:e,size:a,closeOnBackdrop:l,vars:b,urgent:E,dismissValue:void 0,role:"alertdialog",buildContent(u){u.append(s("div",{className:"fb-dialog-footer"},[s("button",{type:"button",className:i.btnClass(o.theme,"fb-limited"),autofocus:!0,text:o.text})]))},onRender:(u,x)=>{C(u,"button",".fb-limited").onclick=()=>x()}})},confirm({message:e,title:t=d.confirmTitle,confirmBtn:o,cancelBtn:a,size:l,closeOnBackdrop:b,vars:E,urgent:u}){return o=i.convertBtn(o),a=i.convertBtn(a),i.createDialog({title:t,message:e,size:l,closeOnBackdrop:b,vars:E,urgent:u,dismissValue:!1,role:"alertdialog",buildContent(x){x.append(s("div",{className:"fb-dialog-buttons"},[s("button",{type:"button",id:"fb-dialog-btn-confirm",className:i.btnClass(o?.theme),autofocus:!0,text:o?.text||d.ok}),s("button",{type:"button",id:"fb-dialog-btn-cancel",className:i.btnClass(a?.theme||"secondary"),text:a?.text||d.cancel})]))},onRender:(x,v)=>{C(x,"button","#fb-dialog-btn-confirm").onclick=()=>v(!0),C(x,"button","#fb-dialog-btn-cancel").onclick=()=>v(!1)}})},menu({message:e,title:t=d.menuTitle,buttons:o,cancelBtn:a=d.cancel,size:l,closeOnBackdrop:b,vars:E,urgent:u}){return a=i.convertBtn(a),i.createDialog({title:t,message:e,size:l,closeOnBackdrop:b,vars:E,urgent:u,buildContent(x){o.forEach((v,m)=>{x.append(s("button",{type:"button",className:i.btnClass(v.theme),"data-index":String(m),autofocus:m===0,text:v.text}))}),x.append(s("div",{className:"fb-dialog-footer"},[s("button",{type:"button",className:i.btnClass(a.theme||"secondary","fb-limited"),text:a.text||d.cancel})]))},onRender:(x,v)=>{F(x,"button",".fb-dialog-btn[data-index]").forEach(c=>{c.onclick=()=>{let n=Number(c.getAttribute("data-index")),h=o[n];v(h&&Object.hasOwn(h,"value")?h.value:void 0)}}),C(x,"button",".fb-limited").onclick=()=>v(null)}})},prompt({message:e,title:t=d.inputTitle,defaultText:o="",placeholder:a=d.promptPlaceholder,confirmBtn:l=d.save,cancelBtn:b=d.cancel,type:E="text",required:u=!1,min:x,max:v,step:m,size:c,closeOnBackdrop:n,vars:h,urgent:g}){l=i.convertBtn(l),b=i.convertBtn(b);let T="text";return i.createDialog({title:t,message:e,size:c,closeOnBackdrop:n,vars:h,urgent:g,buildContent(p){T=i.fieldType(E,Y);let L=s("input",{type:T,className:"fb-dialog-input",placeholder:a,required:!!u,autofocus:!0,...t?{"aria-labelledby":"fb-dialog-title"}:{"aria-label":a||d.promptPlaceholder}});L.value=o,i.applyInputLimits(L,{min:x,max:v,step:m}),p.append(s("form",{id:"fb-prompt-form",novalidate:!0},[L,s("div",{className:"fb-dialog-buttons"},[s("button",{type:"submit",className:i.btnClass(l.theme),id:"fb-dialog-btn-confirm",text:l.text}),s("button",{type:"button",className:i.btnClass(b.theme||"secondary"),id:"fb-dialog-btn-cancel",text:b.text})])]))},onRender:(p,L)=>{let f=C(p,"form","#fb-prompt-form"),r=C(p,"input",".fb-dialog-input"),y=C(p,"button","#fb-dialog-btn-cancel");f.addEventListener("input",()=>r.setCustomValidity("")),f.addEventListener("submit",w=>{w.preventDefault(),i.reportFormValidity(f)&&L(i.coerceFieldValue({type:T},r.value))}),y.onclick=()=>L(null),r.value&&r.select()}})},selector({items:e=[],title:t=d.selectorTitle,message:o="",cancelBtn:a=d.cancel,searchable:l=!1,searchPlaceholder:b=d.selectorSearch,size:E,closeOnBackdrop:u,vars:x,urgent:v}){return a=i.convertBtn(a),i.createDialog({title:t,message:o,size:E,closeOnBackdrop:u,vars:x,urgent:v,buildContent(m){l&&m.append(s("input",{type:"text",className:"fb-dialog-selector-search",placeholder:b,"aria-label":b,autofocus:!0}));let c=s("ul",{className:"fb-dialog-selector-list","aria-label":d.selectorList}),n=s("li",{className:"fb-selector-empty",hidden:e.length>0,text:d.selectorEmpty});c.append(n),e.forEach((h,g)=>{c.append(s("li",{className:"fb-dialog-selector-item"},[s("button",{type:"button","data-index":String(g),autofocus:!l&&g===0,text:h.text})]))}),m.append(c),m.append(s("div",{className:"fb-dialog-footer"},[s("button",{type:"button",className:i.btnClass(a.theme||"secondary"),id:"fb-dialog-btn-cancel",text:a.text})]))},onRender:(m,c)=>{let n=F(m,"li",".fb-dialog-selector-item"),h=F(m,"button","[data-index]");h.forEach(f=>{f.onclick=()=>{let r=Number(f.getAttribute("data-index"));c(e[r].value)}}),C(m,"button","#fb-dialog-btn-cancel").onclick=()=>c(null);let g=()=>[...h].filter(f=>!f.closest(".fb-dialog-selector-item").classList.contains("fb-hidden")),T=C(m,"li",".fb-selector-empty"),p=()=>{let f=g().length;T.hidden=f>0,T.textContent=e.length===0?d.selectorEmpty:d.selectorNoResults};p();let L=l?C(m,"input",".fb-dialog-selector-search"):null;l&&(L.addEventListener("input",f=>{let r=f.target.value.toLowerCase();e.forEach((y,w)=>{y.text.toLowerCase().includes(r)?n[w].classList.remove("fb-hidden"):n[w].classList.add("fb-hidden")}),p()}),L.addEventListener("keydown",f=>{(f.key==="Enter"||f.key==="ArrowDown")&&(f.preventDefault(),g()[0]?.focus())})),C(m,"ul",".fb-dialog-selector-list").addEventListener("keydown",f=>{if(f.key!=="ArrowDown"&&f.key!=="ArrowUp")return;let r=f.target instanceof Element?f.target.closest("button"):null;if(!r)return;f.preventDefault();let y=g(),w=y.indexOf(r);f.key==="ArrowDown"?y[w+1]?.focus():w<=0?L?.focus():y[w-1].focus()})}})},form({title:e=d.inputTitle,message:t="",fields:o=[],confirmBtn:a=d.save,cancelBtn:l=d.cancel,size:b,closeOnBackdrop:E,vars:u,urgent:x}){return a=i.convertBtn(a),l=i.convertBtn(l),i.createDialog({title:e,message:t,size:b,closeOnBackdrop:E,vars:u,urgent:x,buildContent(v){let m=s("form",{id:"fb-dynamic-form",novalidate:!0});o.forEach((c,n)=>{let h=i.fieldName(c.name),g=i.fieldType(c.type,Z),T=`fb-input-${h}`,p=n===0,L=!!c.required;if(g==="checkbox"){let y=s("input",{className:"fb-form-checkbox",id:T,name:h,type:"checkbox",required:L,autofocus:p});y.checked=!!c.default,m.append(s("div",{className:"fb-form-group fb-form-group-checkbox"},[s("label",{for:T},[y,document.createTextNode(c.label??"")])]));return}let f=s("label",{for:T,text:c.label}),r;if(g==="textarea")r=s("textarea",{className:"fb-form-input",id:T,name:h,required:L,autofocus:p}),c.placeholder!==void 0&&r.setAttribute("placeholder",String(c.placeholder)),c.default!==void 0&&(r.value=String(c.default));else if(g==="select"){if(r=s("select",{className:"fb-form-input",id:T,name:h,required:L,autofocus:p}),c.default===void 0){let y=s("option",{value:"",text:""});y.selected=!0,r.append(y)}for(let y of c.options||[]){let{value:w,text:P}=i.selectOption(y),k=s("option",{text:P});k.value=w==null?"":String(w),c.default!==void 0&&String(c.default)===String(w)&&(k.selected=!0),r.append(k)}}else r=s("input",{className:"fb-form-input",id:T,name:h,type:g,required:L,autofocus:p}),c.default!==void 0&&(r.value=String(c.default)),c.placeholder!==void 0&&r.setAttribute("placeholder",String(c.placeholder)),i.applyInputLimits(r,c);m.append(s("div",{className:"fb-form-group"},[f,r]))}),m.append(s("div",{className:"fb-dialog-buttons"},[s("button",{type:"submit",className:i.btnClass(a.theme),text:a.text}),s("button",{type:"button",className:i.btnClass(l.theme||"secondary"),id:"fb-btn-cancel",text:l.text})])),v.append(m)},onRender:(v,m)=>{let c=C(v,"form","#fb-dynamic-form"),n=C(v,"button","#fb-btn-cancel");n.onclick=()=>m(null),c.addEventListener("input",h=>{let g=h.target;(g instanceof HTMLInputElement||g instanceof HTMLTextAreaElement||g instanceof HTMLSelectElement)&&g.setCustomValidity("")}),c.addEventListener("submit",h=>{if(h.preventDefault(),!i.reportFormValidity(c))return;let g=new FormData(c);F(c,"input",'[type="checkbox"]').forEach(p=>{p.name&&g.set(p.name,p.checked?"true":"false")});let T={};for(let p of o)T[p.name]=i.coerceFieldValue(p,g.get(p.name));m(T)})}})}},J=5,A="fb-toast-container",N={applyPosition(e){for(let t of _)e.classList.remove(`fb-toast-pos-${t}`);e.classList.add(`fb-toast-pos-${M}`)},getContainer(){let e=document.getElementById(A);return e||(e=document.createElement("div"),e.id=A,e.className="fb-toast-container fb-container",e.setAttribute("popover","manual"),e.append(s("div",{className:"fb-visually-hidden","aria-live":"polite","aria-atomic":"true"}),s("div",{className:"fb-visually-hidden","aria-live":"assertive","aria-atomic":"true"})),document.body.appendChild(e)),this.applyPosition(e),e},announce(e,t){let o=document.getElementById(A);if(!o)return;let a=o.querySelectorAll(".fb-visually-hidden"),l=t==="error"?a[1]:a[0];l&&(l.textContent="",requestAnimationFrame(()=>{l.textContent=String(e)}))},releaseFrom(e){let t=document.getElementById(A);t&&e.contains(t)&&document.body.appendChild(t)},promote(){let e=document.getElementById(A);if(!e||typeof e.showPopover!="function")return;let t=document.querySelector("dialog.fb-dialog[open]"),o=!!e.querySelector(".fb-toast");if(t){e.matches(":popover-open")&&e.hidePopover(),e.parentNode!==t&&t.appendChild(e);return}if(e.parentNode!==document.body&&document.body.appendChild(e),!o){e.matches(":popover-open")&&e.hidePopover();return}e.matches(":popover-open")||e.showPopover()},show(e,t,o,a=3e3){let l=N.getContainer(),b=[...l.querySelectorAll("div.fb-toast:not(.fb-closing)")],E=M.startsWith("top-");for(;b.length>=J;)(E?b.pop():b.shift())?._fbDismiss?.();let u=document.createElement("div");u.className=`fb-toast fb-toast-${t} fb-toast-enter`,u.append(s("span",{className:"fb-toast-icon","aria-hidden":"true",text:o}),s("span",{className:"fb-toast-text",text:e}),s("button",{type:"button",className:"fb-toast-close","aria-label":d.closeToast},[s("span",{"aria-hidden":"true",text:"\xD7"})])),u.addEventListener("animationend",S=>{S.target===u&&u.classList.remove("fb-toast-enter")});let x=s("div",{className:"fb-toast-slot-inner"},[u]),v=s("div",{className:"fb-toast-slot"},[x]),m=a,c=Date.now(),n,h=!1,g=!1,T=!1,p=!1,L=()=>{v.remove(),!l.querySelector(".fb-toast")&&l.matches(":popover-open")&&l.hidePopover()},f=()=>{h||(h=!0,clearTimeout(n),v.classList.add("fb-closing"),u.classList.add("fb-closing"),setTimeout(L,i.durationMs(u)))},r=()=>{n=setTimeout(f,m)},y=()=>{if(h)return;let S=g||T;S&&!p?(p=!0,clearTimeout(n),m-=Date.now()-c):!S&&p&&(p=!1,c=Date.now(),r())};u._fbDismiss=f,C(u,"button",".fb-toast-close").onclick=()=>f(),u.addEventListener("mouseenter",()=>{g=!0,y()}),u.addEventListener("mouseleave",()=>{g=!1,y()}),u.addEventListener("focusin",()=>{T=!0,y()}),u.addEventListener("focusout",S=>{S.relatedTarget instanceof Node&&u.contains(S.relatedTarget)||(T=!1,y())});let w=[...l.querySelectorAll(".fb-toast-slot")],P=w.map(S=>S.getBoundingClientRect());if(E){let S=w[0];S?l.insertBefore(v,S):l.appendChild(v)}else l.appendChild(v);let k=i.cssTimeToMs(getComputedStyle(u).animationDuration);return k>0&&w.forEach((S,I)=>{let q=P[I].top-S.getBoundingClientRect().top;q&&S.animate([{transform:`translateY(${q}px)`},{transform:"none"}],{duration:k,easing:"ease-out"})}),N.promote(),N.announce(e,t),r(),{close:f}},success(e,t=3e3,o="\u2705"){return N.show(e,"success",o,t)},error(e,t=4e3,o="\u274C"){return N.show(e,"error",o,t)},warning(e,t=3500,o="\u26A0\uFE0F"){return N.show(e,"warning",o,t)},info(e,t=3e3,o="\u2139\uFE0F"){return N.show(e,"info",o,t)}};function O(e){return typeof e=="string"?{message:e}:e}var K={alert:e=>i.alert(O(e)),confirm:e=>i.confirm(O(e)),prompt:(e=>i.prompt(O(e))),menu:i.menu,form:i.form,selector:i.selector,closeAll:()=>V.closeAll(),setLocale:z,getLocale:W,setToastPosition:H,getToastPosition:Q,toast:{success:N.success,info:N.info,error:N.error,warning:N.warning}};export{K as Feedback};
-//# sourceMappingURL=feedback.js.map
+// src/feedback.locales.js
+var he = {
+  closeDialog: "\u05E1\u05D2\u05D5\u05E8 \u05D7\u05DC\u05D5\u05DF",
+  closeToast: "\u05E1\u05D2\u05D5\u05E8",
+  ok: "\u05D0\u05D9\u05E9\u05D5\u05E8",
+  cancel: "\u05D1\u05D9\u05D8\u05D5\u05DC",
+  save: "\u05E9\u05DE\u05D5\u05E8",
+  alertTitle: "\u05D4\u05D5\u05D3\u05E2\u05D4",
+  confirmTitle: "\u05D0\u05D9\u05E9\u05D5\u05E8 \u05E0\u05D3\u05E8\u05E9",
+  menuTitle: "\u05D1\u05D7\u05E8 \u05E4\u05E2\u05D5\u05DC\u05D4",
+  inputTitle: "\u05D4\u05D6\u05E0\u05EA \u05E0\u05EA\u05D5\u05E0\u05D9\u05DD",
+  promptPlaceholder: "\u05D4\u05E7\u05DC\u05D3 \u05DB\u05D0\u05DF...",
+  selectorTitle: "\u05D1\u05D7\u05E8 \u05D0\u05E4\u05E9\u05E8\u05D5\u05EA",
+  selectorSearch: "\u05D7\u05D9\u05E4\u05D5\u05E9 \u05D1\u05E8\u05E9\u05D9\u05DE\u05D4...",
+  selectorEmpty: "\u05D0\u05D9\u05DF \u05E4\u05E8\u05D9\u05D8\u05D9\u05DD",
+  selectorNoResults: "\u05D0\u05D9\u05DF \u05EA\u05D5\u05E6\u05D0\u05D5\u05EA",
+  selectorList: "\u05E8\u05E9\u05D9\u05DE\u05EA \u05D0\u05E4\u05E9\u05E8\u05D5\u05D9\u05D5\u05EA",
+  validationRequired: "\u05D9\u05E9 \u05DC\u05DE\u05DC\u05D0 \u05D0\u05EA \u05D4\u05E9\u05D3\u05D4",
+  validationType: "\u05D4\u05E2\u05E8\u05DA \u05D0\u05D9\u05E0\u05D5 \u05D1\u05E4\u05D5\u05E8\u05DE\u05D8 \u05D4\u05E0\u05DB\u05D5\u05DF",
+  validationMin: "\u05D4\u05E2\u05E8\u05DA \u05E7\u05D8\u05DF \u05DE\u05D4\u05DE\u05D9\u05E0\u05D9\u05DE\u05D5\u05DD",
+  validationMax: "\u05D4\u05E2\u05E8\u05DA \u05D2\u05D3\u05D5\u05DC \u05DE\u05D4\u05DE\u05E7\u05E1\u05D9\u05DE\u05D5\u05DD",
+  validationStep: "\u05D4\u05E2\u05E8\u05DA \u05D0\u05D9\u05E0\u05D5 \u05EA\u05D5\u05D0\u05DD \u05DC\u05E6\u05E2\u05D3\u05D9\u05DD \u05D4\u05DE\u05D5\u05EA\u05E8\u05D9\u05DD",
+  validationTooShort: "\u05D4\u05D8\u05E7\u05E1\u05D8 \u05E7\u05E6\u05E8 \u05DE\u05D3\u05D9",
+  validationTooLong: "\u05D4\u05D8\u05E7\u05E1\u05D8 \u05D0\u05E8\u05D5\u05DA \u05DE\u05D3\u05D9",
+  validationPattern: "\u05D4\u05E2\u05E8\u05DA \u05D0\u05D9\u05E0\u05D5 \u05EA\u05D5\u05D0\u05DD \u05DC\u05EA\u05D1\u05E0\u05D9\u05EA"
+};
+var en = {
+  closeDialog: "Close dialog",
+  closeToast: "Close",
+  ok: "OK",
+  cancel: "Cancel",
+  save: "Save",
+  alertTitle: "Message",
+  confirmTitle: "Confirmation required",
+  menuTitle: "Choose an action",
+  inputTitle: "Enter data",
+  promptPlaceholder: "Type here...",
+  selectorTitle: "Choose an option",
+  selectorSearch: "Search the list...",
+  selectorEmpty: "No items",
+  selectorNoResults: "No results",
+  selectorList: "Options list",
+  validationRequired: "Please fill in this field",
+  validationType: "The value is not in the correct format",
+  validationMin: "The value is below the minimum",
+  validationMax: "The value is above the maximum",
+  validationStep: "The value does not match the allowed steps",
+  validationTooShort: "The text is too short",
+  validationTooLong: "The text is too long",
+  validationPattern: "The value does not match the pattern"
+};
+var FeedbackLocales = { he, en };
+
+// src/feedback.js
+var fbStrings = { ...FeedbackLocales.he };
+function setLocale(locale) {
+  if (locale === "he" || locale === "en") {
+    fbStrings = { ...FeedbackLocales[locale] };
+    return;
+  }
+  if (locale && typeof locale === "object") {
+    const next = { ...FeedbackLocales.he };
+    for (
+      const key of
+      /** @type {(keyof feedbackLocale)[]} */
+      Object.keys(FeedbackLocales.he)
+    ) {
+      if (typeof locale[key] === "string") next[key] = locale[key];
+    }
+    fbStrings = next;
+    return;
+  }
+  throw new Error("Feedback: invalid locale");
+}
+function getLocale() {
+  return { ...fbStrings };
+}
+var TOAST_POSITIONS = [
+  "top-start",
+  "top-center",
+  "top-end",
+  "bottom-start",
+  "bottom-center",
+  "bottom-end"
+];
+var toastPosition = "bottom-center";
+function setToastPosition(position) {
+  if (!TOAST_POSITIONS.includes(position)) {
+    throw new Error("Feedback: invalid toast position");
+  }
+  toastPosition = position;
+  const container = document.getElementById(TOAST_CONTAINER_ID);
+  if (container) ToastManager.applyPosition(container);
+}
+function getToastPosition() {
+  return toastPosition;
+}
+var ScrollLock = {
+  /** @type {{ overflow: string, paddingLeft: string, paddingRight: string } | null} */
+  saved: null,
+  /** @returns {'left' | 'right' | null} */
+  scrollbarSide() {
+    const html = document.documentElement;
+    const width = window.innerWidth - html.clientWidth;
+    if (width <= 0) return null;
+    const borderLeft = parseFloat(getComputedStyle(html).borderLeftWidth) || 0;
+    return html.clientLeft - borderLeft >= width / 2 ? "left" : "right";
+  },
+  lock() {
+    if (this.saved) return;
+    const html = document.documentElement;
+    const width = window.innerWidth - html.clientWidth;
+    const side = width > 0 ? this.scrollbarSide() : null;
+    this.saved = {
+      overflow: html.style.overflow,
+      paddingLeft: html.style.paddingLeft,
+      paddingRight: html.style.paddingRight
+    };
+    html.style.overflow = "hidden";
+    if (side === "left") html.style.paddingLeft = `${width}px`;
+    else if (side === "right") html.style.paddingRight = `${width}px`;
+  },
+  unlock() {
+    if (!this.saved) return;
+    const html = document.documentElement;
+    html.style.overflow = this.saved.overflow;
+    html.style.paddingLeft = this.saved.paddingLeft;
+    html.style.paddingRight = this.saved.paddingRight;
+    this.saved = null;
+  }
+};
+var DialogQueue = {
+  // משתני ניהול התור
+  /**@type {FbDialog[]} */
+  queue: [],
+  isProcessing: false,
+  /**
+   * פונקציית המעטפת שמכניסה בקשות לתור
+   * @param {FbDialog} dialog
+   * @param {boolean} [urgent]
+   */
+  push(dialog, urgent) {
+    if (urgent) {
+      this.parkOpen();
+      this.queue.unshift(dialog);
+    } else {
+      this.queue.push(dialog);
+    }
+    this.processQueue();
+  },
+  /**
+   * מסיר את הדיאלוג הפתוח מהמסך בלי לפתור את ה־Promise, ומחזיר אותו לראש התור.
+   * דיאלוג שכבר ב־`fb-closing` לא נחנה — הוא בדרך החוצה.
+   */
+  parkOpen() {
+    const open = (
+      /** @type {FbDialog | null} */
+      document.querySelector("dialog.fb-dialog[open]")
+    );
+    if (!open || open.classList.contains("fb-closing")) return;
+    ToastManager.releaseFrom(open);
+    open.classList.remove("fb-opening", "fb-note");
+    open.close();
+    open.remove();
+    this.queue.unshift(open);
+    this.isProcessing = false;
+  },
+  /**
+   * מנהל התור - שולף ומציג דיאלוגים אחד אחרי השני
+   */
+  processQueue() {
+    if (!this.isProcessing && this.queue.length > 0) {
+      const dialog = this.queue.shift();
+      if (!dialog) return;
+      this.isProcessing = true;
+      dialog.classList.add("fb-opening");
+      try {
+        document.body.appendChild(dialog);
+        dialog.showModal();
+      } catch {
+        ToastManager.releaseFrom(dialog);
+        dialog.remove();
+        if (typeof dialog._fbShowFailed === "function") dialog._fbShowFailed();
+        this.dialogDeleted();
+        return;
+      }
+      ScrollLock.lock();
+      ToastManager.promote();
+      dialog._fbShown?.();
+    }
+  },
+  dialogDeleted() {
+    this.isProcessing = false;
+    this.processQueue();
+    if (!this.isProcessing) {
+      ScrollLock.unlock();
+      ToastManager.promote();
+    }
+  },
+  /**
+   * מרוקן את התור (resolve מיידי ב-dismissValue) וסוגר את הדיאלוג הפתוח באנימציה הרגילה.
+   * טוסטים לא נסגרים.
+   */
+  closeAll() {
+    const waiting = this.queue.splice(0);
+    for (const dialog of waiting) {
+      dialog._fbAbort?.();
+    }
+    const open = (
+      /** @type {FbDialog | null} */
+      document.querySelector("dialog.fb-dialog[open]")
+    );
+    open?._fbForceClose?.();
+  }
+};
+function fbEl(tag, props = {}, children = []) {
+  const node = document.createElement(tag);
+  for (const [key, value] of Object.entries(props)) {
+    if (value == null || value === false) continue;
+    if (key === "className") node.className = value;
+    else if (key === "text") node.textContent = String(value);
+    else if (typeof value === "boolean") {
+      if (value) node.setAttribute(key, "");
+    } else {
+      node.setAttribute(key, String(value));
+    }
+  }
+  for (const child of children) {
+    if (child != null && child !== false) node.append(child);
+  }
+  return node;
+}
+function fbQ(root, tag, rest = "") {
+  return (
+    /** @type {HTMLElementTagNameMap[T]} */
+    root.querySelector(tag + rest)
+  );
+}
+function fbQA(root, tag, rest = "") {
+  return (
+    /** @type {NodeListOf<HTMLElementTagNameMap[T]>} */
+    root.querySelectorAll(tag + rest)
+  );
+}
+var FORM_FIELD_TYPES = Object.freeze([
+  "text",
+  "password",
+  "email",
+  "tel",
+  "url",
+  "search",
+  "number",
+  "textarea",
+  "select",
+  "checkbox"
+]);
+var PROMPT_FIELD_TYPES = Object.freeze([
+  "text",
+  "password",
+  "email",
+  "tel",
+  "url",
+  "search",
+  "number"
+]);
+var DialogManager = {
+  convertBtn(btn) {
+    if (btn instanceof Object)
+      return btn;
+    return { text: btn, theme: "" };
+  },
+  btnClass(theme, extra = "") {
+    const name = theme || "primary";
+    return `fb-btn fb-dialog-btn fb-btn-${name}${extra ? ` ${extra}` : ""}`;
+  },
+  cssTimeToMs(raw) {
+    const token = String(raw || "").trim().split(",")[0].trim() || "0.2s";
+    const value = parseFloat(token);
+    if (Number.isNaN(value)) return 200;
+    if (token.endsWith("ms")) return value;
+    if (token.endsWith("s")) return value * 1e3;
+    return 200;
+  },
+  durationMs(el) {
+    return DialogManager.cssTimeToMs(
+      getComputedStyle(el).getPropertyValue("--fb-duration").trim() || "0.2s"
+    );
+  },
+  /**
+   * @param {HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement} el
+   */
+  applyConstraintMessage(el) {
+    el.setCustomValidity("");
+    const v = el.validity;
+    if (v.valid) return;
+    if (v.valueMissing) el.setCustomValidity(fbStrings.validationRequired);
+    else if (v.typeMismatch) el.setCustomValidity(fbStrings.validationType);
+    else if (v.rangeUnderflow) el.setCustomValidity(fbStrings.validationMin);
+    else if (v.rangeOverflow) el.setCustomValidity(fbStrings.validationMax);
+    else if (v.stepMismatch) el.setCustomValidity(fbStrings.validationStep);
+    else if (v.tooShort) el.setCustomValidity(fbStrings.validationTooShort);
+    else if (v.tooLong) el.setCustomValidity(fbStrings.validationTooLong);
+    else if (v.patternMismatch) el.setCustomValidity(fbStrings.validationPattern);
+    else el.setCustomValidity(fbStrings.validationType);
+  },
+  /**
+   * @param {HTMLFormElement} formEl
+   * @returns {boolean} האם הטופס תקין (אחרי הודעות מהמילון)
+   */
+  reportFormValidity(formEl) {
+    for (const el of formEl.elements) {
+      if (el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement || el instanceof HTMLSelectElement) {
+        DialogManager.applyConstraintMessage(el);
+      }
+    }
+    return formEl.reportValidity();
+  },
+  selectOption(opt) {
+    if (typeof opt === "string") return { value: opt, text: opt };
+    return { value: opt.value, text: opt.text };
+  },
+  coerceFieldValue(field, raw) {
+    const type = field.type || "text";
+    if (type === "checkbox") return raw === "true";
+    if (type === "number") {
+      if (raw === null || raw === "") return void 0;
+      const n = Number(raw);
+      return Number.isFinite(n) ? n : void 0;
+    }
+    return typeof raw === "string" ? raw : "";
+  },
+  fieldName(name) {
+    if (typeof name !== "string" || !/^[A-Za-z_][A-Za-z0-9_-]*$/.test(name)) {
+      throw new Error(`Feedback: \u05E9\u05DD \u05E9\u05D3\u05D4 \u05DC\u05D0 \u05EA\u05E7\u05D9\u05DF: ${JSON.stringify(name)}`);
+    }
+    return name;
+  },
+  /**
+   * @template {string} T
+   * @param {unknown} type
+   * @param {readonly T[]} allowed
+   * @returns {T}
+   */
+  fieldType(type, allowed) {
+    const resolved = type == null || type === "" ? "text" : type;
+    if (typeof resolved !== "string" || !allowed.includes(
+      /** @type {T} */
+      resolved
+    )) {
+      throw new Error(`Feedback: \u05E1\u05D5\u05D2 \u05E9\u05D3\u05D4 \u05DC\u05D0 \u05EA\u05E7\u05D9\u05DF: ${JSON.stringify(type)}`);
+    }
+    return (
+      /** @type {T} */
+      resolved
+    );
+  },
+  applyInputLimits(control, field) {
+    if (field.min !== void 0) control.setAttribute("min", String(field.min));
+    if (field.max !== void 0) control.setAttribute("max", String(field.max));
+    if (field.step !== void 0) control.setAttribute("step", String(field.step));
+  },
+  /**
+   * @param {unknown} vars
+   * @returns {[string, string][]}
+   */
+  normalizeDialogVars(vars) {
+    if (vars == null) return [];
+    if (typeof vars !== "object" || Array.isArray(vars)) {
+      throw new Error("Feedback: invalid dialog vars");
+    }
+    const out = [];
+    for (const [key, value] of Object.entries(vars)) {
+      if (!/^--[A-Za-z_][A-Za-z0-9_-]*$/.test(key)) {
+        throw new Error("Feedback: invalid CSS variable");
+      }
+      if (value == null) continue;
+      if (typeof value !== "string") {
+        throw new Error("Feedback: invalid CSS variable");
+      }
+      out.push([key, value]);
+    }
+    return out;
+  },
+  /**
+   * פונקציית תשתית ליצירת הדיאלוג מבוססת תגית <dialog>
+  */
+  createDialog(options) {
+    const { title, message, buildContent, onRender, role = "dialog", size } = options;
+    const dismissValue = Object.hasOwn(options, "dismissValue") ? options.dismissValue : null;
+    const closeOnBackdrop = options.closeOnBackdrop === true;
+    const cssVars = DialogManager.normalizeDialogVars(options.vars);
+    return new Promise((resolve, reject) => {
+      const dialog = (
+        /** @type {FbDialog} */
+        document.createElement("dialog")
+      );
+      dialog.className = "fb-container fb-dialog fb-opening";
+      if (closeOnBackdrop) dialog.classList.add("fb-close-on-backdrop");
+      if (size === "sm" || size === "lg") dialog.classList.add(`fb-dialog-${size}`);
+      for (const [key, value] of cssVars) dialog.style.setProperty(key, value);
+      dialog.setAttribute("role", role);
+      if (title) dialog.setAttribute("aria-labelledby", "fb-dialog-title");
+      if (message) dialog.setAttribute("aria-describedby", "fb-dialog-message");
+      const header = fbEl("div", { className: "fb-dialog-header" });
+      if (title) {
+        header.append(fbEl("h3", { id: "fb-dialog-title", className: "fb-dialog-title", text: title }));
+      }
+      header.append(fbEl("button", {
+        type: "button",
+        className: "fb-dialog-close",
+        "aria-label": fbStrings.closeDialog
+      }, [
+        fbEl("span", { className: "fb-dialog-close-icon", "aria-hidden": "true", text: "\xD7" })
+      ]));
+      const body = fbEl("div", { className: "fb-dialog-box" }, [header]);
+      if (message) {
+        body.append(fbEl("p", { id: "fb-dialog-message", className: "fb-dialog-message", text: message }));
+      }
+      const dynamic = fbEl("div", { className: "fb-dialog-dynamic-content" });
+      if (buildContent) buildContent(dynamic);
+      body.append(dynamic);
+      dialog.append(body);
+      let closed = false;
+      const close = (value) => {
+        if (closed) return;
+        closed = true;
+        dialog.classList.remove("fb-note", "fb-opening");
+        dialog.classList.add("fb-closing");
+        setTimeout(() => {
+          ToastManager.releaseFrom(dialog);
+          dialog.close();
+          dialog.remove();
+          DialogQueue.dialogDeleted();
+          resolve(value);
+        }, DialogManager.durationMs(dialog));
+      };
+      dialog._fbShowFailed = () => {
+        if (closed) return;
+        closed = true;
+        reject(new Error("Feedback: failed to show dialog"));
+      };
+      dialog._fbAbort = () => {
+        if (closed) return;
+        closed = true;
+        resolve(dismissValue);
+      };
+      dialog._fbForceClose = () => close(dismissValue);
+      dialog._fbShown = () => {
+        if (dialog._fbRendered) return;
+        dialog._fbRendered = true;
+        if (onRender) onRender(dialog, close);
+      };
+      fbQ(dialog, "button", ".fb-dialog-close").onclick = () => close(dismissValue);
+      let backdropPress = false;
+      dialog.addEventListener("pointerdown", (e) => {
+        backdropPress = e.button === 0 && e.target === dialog;
+      });
+      dialog.addEventListener("pointerup", (e) => {
+        const startedOnBackdrop = backdropPress;
+        backdropPress = false;
+        if (!startedOnBackdrop || e.button !== 0 || e.target !== dialog) return;
+        if (closeOnBackdrop) {
+          close(dismissValue);
+          return;
+        }
+        dialog.classList.remove("fb-opening", "fb-note");
+        void dialog.offsetWidth;
+        dialog.classList.add("fb-note");
+      });
+      dialog.addEventListener("pointercancel", () => {
+        backdropPress = false;
+      });
+      dialog.querySelector(".fb-dialog-box").addEventListener("animationend", (e) => {
+        if (e.target !== e.currentTarget) return;
+        dialog.classList.remove("fb-opening");
+        if (dialog.classList.contains("fb-note")) dialog.classList.remove("fb-note");
+      });
+      dialog.addEventListener("cancel", (e) => {
+        e.preventDefault();
+        close(dismissValue);
+      });
+      dialog.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" && e.repeat) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+      }, true);
+      DialogQueue.push(dialog, options.urgent === true);
+    });
+  },
+  // הודעת אישור (Alert) פשוטה
+  alert({ message, title = fbStrings.alertTitle, btn = fbStrings.ok, size, closeOnBackdrop, vars, urgent }) {
+    btn = DialogManager.convertBtn(btn);
+    return DialogManager.createDialog({
+      title,
+      message,
+      size,
+      closeOnBackdrop,
+      vars,
+      urgent,
+      dismissValue: void 0,
+      role: "alertdialog",
+      buildContent(root) {
+        root.append(fbEl("div", { className: "fb-dialog-footer" }, [
+          fbEl("button", {
+            type: "button",
+            className: DialogManager.btnClass(btn.theme, "fb-limited"),
+            autofocus: true,
+            text: btn.text
+          })
+        ]));
+      },
+      onRender: (overlay, close) => {
+        fbQ(overlay, "button", ".fb-limited").onclick = () => close();
+      }
+    });
+  },
+  //אישור או ביטול פעולה
+  confirm({ message, title = fbStrings.confirmTitle, confirmBtn, cancelBtn, size, closeOnBackdrop, vars, urgent }) {
+    confirmBtn = DialogManager.convertBtn(confirmBtn);
+    cancelBtn = DialogManager.convertBtn(cancelBtn);
+    return DialogManager.createDialog({
+      title,
+      message,
+      size,
+      closeOnBackdrop,
+      vars,
+      urgent,
+      dismissValue: false,
+      role: "alertdialog",
+      buildContent(root) {
+        root.append(fbEl("div", { className: "fb-dialog-buttons" }, [
+          fbEl("button", {
+            type: "button",
+            id: "fb-dialog-btn-confirm",
+            className: DialogManager.btnClass(confirmBtn?.theme),
+            autofocus: true,
+            text: confirmBtn?.text || fbStrings.ok
+          }),
+          fbEl("button", {
+            type: "button",
+            id: "fb-dialog-btn-cancel",
+            className: DialogManager.btnClass(cancelBtn?.theme || "secondary"),
+            text: cancelBtn?.text || fbStrings.cancel
+          })
+        ]));
+      },
+      onRender: (overlay, close) => {
+        fbQ(overlay, "button", "#fb-dialog-btn-confirm").onclick = () => close(true);
+        fbQ(overlay, "button", "#fb-dialog-btn-cancel").onclick = () => close(false);
+      }
+    });
+  },
+  // אישור פעולה עם אפשרויות מרובות או תפריט פעולות
+  menu({ message, title = fbStrings.menuTitle, buttons, cancelBtn = fbStrings.cancel, size, closeOnBackdrop, vars, urgent }) {
+    cancelBtn = DialogManager.convertBtn(cancelBtn);
+    return DialogManager.createDialog({
+      title,
+      message,
+      size,
+      closeOnBackdrop,
+      vars,
+      urgent,
+      buildContent(root) {
+        buttons.forEach((btn, index) => {
+          root.append(fbEl("button", {
+            type: "button",
+            className: DialogManager.btnClass(btn.theme),
+            "data-index": String(index),
+            autofocus: index === 0,
+            text: btn.text
+          }));
+        });
+        root.append(fbEl("div", { className: "fb-dialog-footer" }, [
+          fbEl("button", {
+            type: "button",
+            className: DialogManager.btnClass(cancelBtn.theme || "secondary", "fb-limited"),
+            text: cancelBtn.text || fbStrings.cancel
+          })
+        ]));
+      },
+      onRender: (overlay, close) => {
+        const domButtons = fbQA(overlay, "button", ".fb-dialog-btn[data-index]");
+        domButtons.forEach((btn) => {
+          btn.onclick = () => {
+            const index = Number(btn.getAttribute("data-index"));
+            const item = buttons[index];
+            close(item && Object.hasOwn(item, "value") ? item.value : void 0);
+          };
+        });
+        fbQ(overlay, "button", ".fb-limited").onclick = () => close(null);
+      }
+    });
+  },
+  // בקשת קלט (Prompt)
+  prompt({ message, title = fbStrings.inputTitle, defaultText = "", placeholder = fbStrings.promptPlaceholder, confirmBtn = fbStrings.save, cancelBtn = fbStrings.cancel, type = "text", required = false, min, max, step, size, closeOnBackdrop, vars, urgent }) {
+    confirmBtn = DialogManager.convertBtn(confirmBtn);
+    cancelBtn = DialogManager.convertBtn(cancelBtn);
+    let inputType = "text";
+    return DialogManager.createDialog({
+      title,
+      message,
+      size,
+      closeOnBackdrop,
+      vars,
+      urgent,
+      buildContent(root) {
+        inputType = DialogManager.fieldType(type, PROMPT_FIELD_TYPES);
+        const input = fbEl("input", {
+          type: inputType,
+          className: "fb-dialog-input",
+          placeholder,
+          required: !!required,
+          autofocus: true,
+          ...title ? { "aria-labelledby": "fb-dialog-title" } : { "aria-label": placeholder || fbStrings.promptPlaceholder }
+        });
+        input.value = defaultText;
+        DialogManager.applyInputLimits(input, { min, max, step });
+        root.append(fbEl("form", { id: "fb-prompt-form", novalidate: true }, [
+          input,
+          fbEl("div", { className: "fb-dialog-buttons" }, [
+            fbEl("button", {
+              type: "submit",
+              className: DialogManager.btnClass(confirmBtn.theme),
+              id: "fb-dialog-btn-confirm",
+              text: confirmBtn.text
+            }),
+            fbEl("button", {
+              type: "button",
+              className: DialogManager.btnClass(cancelBtn.theme || "secondary"),
+              id: "fb-dialog-btn-cancel",
+              text: cancelBtn.text
+            })
+          ])
+        ]));
+      },
+      onRender: (overlay, close) => {
+        const formEl = fbQ(overlay, "form", "#fb-prompt-form");
+        const input = fbQ(overlay, "input", ".fb-dialog-input");
+        const btnCancel = fbQ(overlay, "button", "#fb-dialog-btn-cancel");
+        formEl.addEventListener("input", () => input.setCustomValidity(""));
+        formEl.addEventListener("submit", (e) => {
+          e.preventDefault();
+          if (!DialogManager.reportFormValidity(formEl)) return;
+          close(DialogManager.coerceFieldValue({ type: inputType }, input.value));
+        });
+        btnCancel.onclick = () => close(null);
+        if (input.value) input.select();
+      }
+    });
+  },
+  // חלון בחירה מתוך רשימה נגללת (Selector)
+  selector({
+    items = [],
+    title = fbStrings.selectorTitle,
+    message = "",
+    cancelBtn = fbStrings.cancel,
+    searchable = false,
+    searchPlaceholder = fbStrings.selectorSearch,
+    size,
+    closeOnBackdrop,
+    vars,
+    urgent
+  }) {
+    cancelBtn = DialogManager.convertBtn(cancelBtn);
+    return DialogManager.createDialog({
+      title,
+      message,
+      size,
+      closeOnBackdrop,
+      vars,
+      urgent,
+      buildContent(root) {
+        if (searchable) {
+          root.append(fbEl("input", {
+            type: "text",
+            className: "fb-dialog-selector-search",
+            placeholder: searchPlaceholder,
+            "aria-label": searchPlaceholder,
+            autofocus: true
+          }));
+        }
+        const list = fbEl("ul", { className: "fb-dialog-selector-list", "aria-label": fbStrings.selectorList });
+        const emptyItem = fbEl("li", {
+          className: "fb-selector-empty",
+          hidden: items.length > 0,
+          text: fbStrings.selectorEmpty
+        });
+        list.append(emptyItem);
+        items.forEach((item, index) => {
+          list.append(fbEl("li", { className: "fb-dialog-selector-item" }, [
+            fbEl("button", {
+              type: "button",
+              "data-index": String(index),
+              autofocus: !searchable && index === 0,
+              text: item.text
+            })
+          ]));
+        });
+        root.append(list);
+        root.append(fbEl("div", { className: "fb-dialog-footer" }, [
+          fbEl("button", {
+            type: "button",
+            className: DialogManager.btnClass(cancelBtn.theme || "secondary"),
+            id: "fb-dialog-btn-cancel",
+            text: cancelBtn.text
+          })
+        ]));
+      },
+      onRender: (overlay, close) => {
+        const listItemsDom = fbQA(overlay, "li", ".fb-dialog-selector-item");
+        const itemButtons = fbQA(overlay, "button", "[data-index]");
+        itemButtons.forEach((btn) => {
+          btn.onclick = () => {
+            const index = Number(btn.getAttribute("data-index"));
+            close(items[index].value);
+          };
+        });
+        fbQ(overlay, "button", "#fb-dialog-btn-cancel").onclick = () => close(null);
+        const visibleButtons = () => [...itemButtons].filter((btn) => !btn.closest(".fb-dialog-selector-item").classList.contains("fb-hidden"));
+        const emptyItem = fbQ(overlay, "li", ".fb-selector-empty");
+        const syncEmpty = () => {
+          const visible = visibleButtons().length;
+          emptyItem.hidden = visible > 0;
+          emptyItem.textContent = items.length === 0 ? fbStrings.selectorEmpty : fbStrings.selectorNoResults;
+        };
+        syncEmpty();
+        const searchInput = searchable ? fbQ(overlay, "input", ".fb-dialog-selector-search") : null;
+        if (searchable) {
+          searchInput.addEventListener("input", (e) => {
+            const searchTerm = (
+              /** @type {HTMLInputElement} */
+              e.target.value.toLowerCase()
+            );
+            items.forEach((item, index) => {
+              const label = item.text.toLowerCase();
+              if (label.includes(searchTerm)) {
+                listItemsDom[index].classList.remove("fb-hidden");
+              } else {
+                listItemsDom[index].classList.add("fb-hidden");
+              }
+            });
+            syncEmpty();
+          });
+          searchInput.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === "ArrowDown") {
+              e.preventDefault();
+              visibleButtons()[0]?.focus();
+            }
+          });
+        }
+        fbQ(overlay, "ul", ".fb-dialog-selector-list").addEventListener("keydown", (e) => {
+          if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+          const current = e.target instanceof Element ? e.target.closest("button") : null;
+          if (!current) return;
+          e.preventDefault();
+          const vis = visibleButtons();
+          const i = vis.indexOf(current);
+          if (e.key === "ArrowDown") vis[i + 1]?.focus();
+          else if (i <= 0) searchInput?.focus();
+          else vis[i - 1].focus();
+        });
+      }
+    });
+  },
+  form({ title = fbStrings.inputTitle, message = "", fields = [], confirmBtn = fbStrings.save, cancelBtn = fbStrings.cancel, size, closeOnBackdrop, vars, urgent }) {
+    confirmBtn = DialogManager.convertBtn(confirmBtn);
+    cancelBtn = DialogManager.convertBtn(cancelBtn);
+    return DialogManager.createDialog({
+      title,
+      message,
+      size,
+      closeOnBackdrop,
+      vars,
+      urgent,
+      buildContent(root) {
+        const formEl = fbEl("form", { id: "fb-dynamic-form", className: "fb-form", novalidate: true });
+        fields.forEach((field, index) => {
+          const name = DialogManager.fieldName(field.name);
+          const type = DialogManager.fieldType(field.type, FORM_FIELD_TYPES);
+          const id = `fb-input-${name}`;
+          const autofocus = index === 0;
+          const required = !!field.required;
+          if (type === "checkbox") {
+            const input = fbEl("input", {
+              className: "fb-form-switch-input",
+              id,
+              name,
+              type: "checkbox",
+              required,
+              autofocus
+            });
+            input.checked = !!field.default;
+            formEl.append(fbEl("div", { className: "fb-form-field" }, [
+              fbEl("label", { className: "fb-form-switch", for: id }, [
+                fbEl("span", { className: "fb-form-label", text: field.label ?? "" }),
+                fbEl("span", { className: "fb-form-switch-control" }, [
+                  input,
+                  fbEl("span", { className: "fb-form-switch-track", "aria-hidden": "true" })
+                ])
+              ])
+            ]));
+            return;
+          }
+          const label = fbEl("label", { className: "fb-form-label", for: id, text: field.label });
+          let control;
+          if (type === "textarea") {
+            control = fbEl("textarea", {
+              className: "fb-form-input",
+              id,
+              name,
+              required,
+              autofocus
+            });
+            if (field.placeholder !== void 0) control.setAttribute("placeholder", String(field.placeholder));
+            if (field.default !== void 0) control.value = String(field.default);
+          } else if (type === "select") {
+            control = fbEl("select", {
+              className: "fb-form-input",
+              id,
+              name,
+              required,
+              autofocus
+            });
+            if (field.default === void 0) {
+              const blank = fbEl("option", { value: "", text: "" });
+              blank.selected = true;
+              control.append(blank);
+            }
+            for (const opt of field.options || []) {
+              const { value, text } = DialogManager.selectOption(opt);
+              const option = fbEl("option", { text });
+              option.value = value == null ? "" : String(value);
+              if (field.default !== void 0 && String(field.default) === String(value)) {
+                option.selected = true;
+              }
+              control.append(option);
+            }
+          } else {
+            control = fbEl("input", {
+              className: "fb-form-input",
+              id,
+              name,
+              type,
+              required,
+              autofocus
+            });
+            if (field.default !== void 0) control.value = String(field.default);
+            if (field.placeholder !== void 0) control.setAttribute("placeholder", String(field.placeholder));
+            DialogManager.applyInputLimits(control, field);
+          }
+          formEl.append(fbEl("div", { className: "fb-form-field" }, [label, control]));
+        });
+        formEl.append(fbEl("div", { className: "fb-dialog-buttons" }, [
+          fbEl("button", {
+            type: "submit",
+            className: DialogManager.btnClass(confirmBtn.theme),
+            text: confirmBtn.text
+          }),
+          fbEl("button", {
+            type: "button",
+            className: DialogManager.btnClass(cancelBtn.theme || "secondary"),
+            id: "fb-btn-cancel",
+            text: cancelBtn.text
+          })
+        ]));
+        root.append(formEl);
+      },
+      onRender: (dialog, close) => {
+        const formEl = fbQ(dialog, "form", "#fb-dynamic-form");
+        const btnCancel = fbQ(dialog, "button", "#fb-btn-cancel");
+        btnCancel.onclick = () => close(null);
+        formEl.addEventListener("input", (e) => {
+          const t = e.target;
+          if (t instanceof HTMLInputElement || t instanceof HTMLTextAreaElement || t instanceof HTMLSelectElement) {
+            t.setCustomValidity("");
+          }
+        });
+        formEl.addEventListener("submit", (e) => {
+          e.preventDefault();
+          if (!DialogManager.reportFormValidity(formEl)) return;
+          const formData = new FormData(formEl);
+          fbQA(formEl, "input", '[type="checkbox"]').forEach((cb) => {
+            if (cb.name) formData.set(cb.name, cb.checked ? "true" : "false");
+          });
+          const resultObject = {};
+          for (const field of fields) {
+            resultObject[field.name] = DialogManager.coerceFieldValue(field, formData.get(field.name));
+          }
+          close(resultObject);
+        });
+      }
+    });
+  }
+};
+var TOAST_MAX = 5;
+var TOAST_CONTAINER_ID = "fb-toast-container";
+var ToastManager = {
+  // מחזירה את הקונטיינר של הטואסטים, ואם לא קיים - יוצרת אותו
+  applyPosition(container) {
+    for (const pos of TOAST_POSITIONS) {
+      container.classList.remove(`fb-toast-pos-${pos}`);
+    }
+    container.classList.add(`fb-toast-pos-${toastPosition}`);
+  },
+  getContainer() {
+    let container = document.getElementById(TOAST_CONTAINER_ID);
+    if (!container) {
+      container = document.createElement("div");
+      container.id = TOAST_CONTAINER_ID;
+      container.className = "fb-toast-container fb-container";
+      container.setAttribute("popover", "manual");
+      container.append(
+        fbEl("div", { className: "fb-visually-hidden", "aria-live": "polite", "aria-atomic": "true" }),
+        fbEl("div", { className: "fb-visually-hidden", "aria-live": "assertive", "aria-atomic": "true" })
+      );
+      document.body.appendChild(container);
+    }
+    this.applyPosition(container);
+    return container;
+  },
+  announce(text, type) {
+    const container = document.getElementById(TOAST_CONTAINER_ID);
+    if (!container) return;
+    const regions = container.querySelectorAll(".fb-visually-hidden");
+    const region = type === "error" ? regions[1] : regions[0];
+    if (!region) return;
+    region.textContent = "";
+    requestAnimationFrame(() => {
+      region.textContent = String(text);
+    });
+  },
+  releaseFrom(host) {
+    const container = document.getElementById(TOAST_CONTAINER_ID);
+    if (container && host.contains(container)) {
+      document.body.appendChild(container);
+    }
+  },
+  promote() {
+    const container = document.getElementById(TOAST_CONTAINER_ID);
+    if (!container || typeof container.showPopover !== "function") return;
+    const dialog = document.querySelector("dialog.fb-dialog[open]");
+    const hasToasts = !!container.querySelector(".fb-toast");
+    if (dialog) {
+      if (container.matches(":popover-open")) container.hidePopover();
+      if (container.parentNode !== dialog) dialog.appendChild(container);
+      return;
+    }
+    if (container.parentNode !== document.body) document.body.appendChild(container);
+    if (!hasToasts) {
+      if (container.matches(":popover-open")) container.hidePopover();
+      return;
+    }
+    if (!container.matches(":popover-open")) container.showPopover();
+  },
+  // הפונקציה המרכזית להצגת הודעה
+  show(text, type, icon, duration = 3e3) {
+    const container = ToastManager.getContainer();
+    const visible = [...container.querySelectorAll("div.fb-toast:not(.fb-closing)")];
+    const fromTop = toastPosition.startsWith("top-");
+    while (visible.length >= TOAST_MAX) {
+      const oldest = (
+        /** @type {FbToast | undefined} */
+        fromTop ? visible.pop() : visible.shift()
+      );
+      oldest?._fbDismiss?.();
+    }
+    const toast = (
+      /** @type {FbToast} */
+      document.createElement("div")
+    );
+    toast.className = `fb-toast fb-toast-${type} fb-toast-enter`;
+    toast.append(
+      fbEl("span", { className: "fb-toast-icon", "aria-hidden": "true", text: icon }),
+      fbEl("span", { className: "fb-toast-text", text }),
+      fbEl("button", { type: "button", className: "fb-toast-close", "aria-label": fbStrings.closeToast }, [
+        fbEl("span", { "aria-hidden": "true", text: "\xD7" })
+      ])
+    );
+    toast.addEventListener("animationend", (e) => {
+      if (e.target !== toast) return;
+      toast.classList.remove("fb-toast-enter");
+    });
+    const inner = fbEl("div", { className: "fb-toast-slot-inner" }, [toast]);
+    const slot = fbEl("div", { className: "fb-toast-slot" }, [inner]);
+    let remaining = duration;
+    let startedAt = Date.now();
+    let timeoutId;
+    let closed = false;
+    let hovering = false;
+    let focusing = false;
+    let paused = false;
+    const removeEl = () => {
+      slot.remove();
+      if (!container.querySelector(".fb-toast") && container.matches(":popover-open")) {
+        container.hidePopover();
+      }
+    };
+    const dismiss = () => {
+      if (closed) return;
+      closed = true;
+      clearTimeout(timeoutId);
+      slot.classList.add("fb-closing");
+      toast.classList.add("fb-closing");
+      setTimeout(removeEl, DialogManager.durationMs(toast));
+    };
+    const schedule = () => {
+      timeoutId = setTimeout(dismiss, remaining);
+    };
+    const syncTimer = () => {
+      if (closed) return;
+      const shouldPause = hovering || focusing;
+      if (shouldPause && !paused) {
+        paused = true;
+        clearTimeout(timeoutId);
+        remaining -= Date.now() - startedAt;
+      } else if (!shouldPause && paused) {
+        paused = false;
+        startedAt = Date.now();
+        schedule();
+      }
+    };
+    toast._fbDismiss = dismiss;
+    fbQ(toast, "button", ".fb-toast-close").onclick = () => dismiss();
+    toast.addEventListener("mouseenter", () => {
+      hovering = true;
+      syncTimer();
+    });
+    toast.addEventListener("mouseleave", () => {
+      hovering = false;
+      syncTimer();
+    });
+    toast.addEventListener("focusin", () => {
+      focusing = true;
+      syncTimer();
+    });
+    toast.addEventListener("focusout", (e) => {
+      if (e.relatedTarget instanceof Node && toast.contains(e.relatedTarget)) return;
+      focusing = false;
+      syncTimer();
+    });
+    const others = [...container.querySelectorAll(".fb-toast-slot")];
+    const before = others.map((el) => el.getBoundingClientRect());
+    if (fromTop) {
+      const firstSlot = others[0];
+      if (firstSlot) container.insertBefore(slot, firstSlot);
+      else container.appendChild(slot);
+    } else {
+      container.appendChild(slot);
+    }
+    const inMs = DialogManager.cssTimeToMs(getComputedStyle(toast).animationDuration);
+    if (inMs > 0) {
+      others.forEach((el, i) => {
+        const dy = before[i].top - el.getBoundingClientRect().top;
+        if (!dy) return;
+        el.animate(
+          [{ transform: `translateY(${dy}px)` }, { transform: "none" }],
+          { duration: inMs, easing: "ease-out" }
+        );
+      });
+    }
+    ToastManager.promote();
+    ToastManager.announce(text, type);
+    schedule();
+    return { close: dismiss };
+  },
+  /*=================
+      הודעות שונות 
+  =================== */
+  success(text, duration = 3e3, icon = "\u2705") {
+    return ToastManager.show(text, "success", icon, duration);
+  },
+  error(text, duration = 4e3, icon = "\u274C") {
+    return ToastManager.show(text, "error", icon, duration);
+  },
+  warning(text, duration = 3500, icon = "\u26A0\uFE0F") {
+    return ToastManager.show(text, "warning", icon, duration);
+  },
+  info(text, duration = 3e3, icon = "\u2139\uFE0F") {
+    return ToastManager.show(text, "info", icon, duration);
+  }
+};
+function asDialogData(data) {
+  return typeof data === "string" ? (
+    /** @type {T} */
+    /** @type {unknown} */
+    { message: data }
+  ) : data;
+}
+var Feedback = {
+  alert: (data) => DialogManager.alert(asDialogData(data)),
+  confirm: (data) => DialogManager.confirm(asDialogData(data)),
+  prompt: (
+    /** @type {FeedbackObject['prompt']} */
+    ((data) => DialogManager.prompt(asDialogData(data)))
+  ),
+  menu: DialogManager.menu,
+  form: DialogManager.form,
+  selector: DialogManager.selector,
+  closeAll: () => DialogQueue.closeAll(),
+  setLocale,
+  getLocale,
+  setToastPosition,
+  getToastPosition,
+  toast: {
+    success: ToastManager.success,
+    info: ToastManager.info,
+    error: ToastManager.error,
+    warning: ToastManager.warning
+  }
+};
+export {
+  Feedback
+};

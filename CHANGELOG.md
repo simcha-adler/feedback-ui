@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.4.0
+
+- שדה `checkbox` בטופס מוצג כמתג ברוחב השורה. ה־input נשאר `type="checkbox"`, והערך נשאר `true` / `false`.
+- `dist/feedback.js` (ה־ESM ל־`import`) לא ממוזער ובלי sourcemap. `dist/feedback.min.js` נשאר ממוזער עם sourcemap, לתגית סקריפט. `dist/feedback.js.map` הוסר.
+
 ## 1.3.0
 
 - `urgent: true` על אובייקט דיאלוג — מציג את הקריאה עכשיו. הדיאלוג הפתוח יורד מהמסך בלי לפתור את ה־Promise (שדות נשמרים) וחוזר אחרי שהדחוף נסגר. מחרוזת לא מפעילה. עדיין דיאלוג אחד ב־`showModal`.
