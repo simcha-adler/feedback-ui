@@ -198,7 +198,18 @@ const profile = await Feedback.form({
 
 ### Prompt and form validation
 
-`required`, `min`, `max`, `step` use native validation, and Enter won't submit an invalid value. Validation messages come from the active locale dictionary (`validation*` keys), not from the browser's language.
+`required`, `min`, `max`, `step`, and field type (`email`, `url`) use native validation. Messages come from the active locale dictionary (`validation*` keys), not from the browser's language. An invalid value does not close the dialog.
+
+In `prompt`, validation runs on submit. Enter submits.
+
+In `form`:
+
+- Enter in a text field or switch moves to the next field. On the last field it submits.
+- In a `textarea`, Enter inserts a newline. In a `select`, Enter opens the list. In both, Enter does not submit, even when the field is last.
+- Ctrl+Enter and Cmd+Enter submit from any field. Shift and Alt do not submit.
+- After a field was focused and left with an invalid value, an explanation stays under it. That happens on Enter, Tab, and moving to another field. An empty optional field shows nothing. A valid value removes the line as soon as it is typed.
+- Moving to Cancel or X does not show the line.
+- Submit shows a line under every invalid field, including fields that were never visited, and the browser focuses the first one.
 
 `prompt` `type`: `text` (default), `password`, `email`, `tel`, `url`, `search`, `number`.
 

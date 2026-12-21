@@ -431,6 +431,26 @@ textarea.fb-form-input {
     resize: vertical;
 }
 
+.fb-field-error {
+    margin: 0;
+    font-size: var(--fb-form-label-size);
+    line-height: 1.35;
+    color: var(--fb-danger);
+}
+
+.fb-form-input[aria-invalid='true'] {
+    border-color: var(--fb-danger);
+}
+
+.fb-form-input[aria-invalid='true']:focus {
+    border-color: var(--fb-danger);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--fb-danger) 35%, transparent);
+}
+
+.fb-form-switch:has(.fb-form-switch-input[aria-invalid='true']) .fb-form-switch-track {
+    border-color: var(--fb-danger);
+}
+
 .fb-form-switch {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;

@@ -276,7 +276,10 @@ export type feedbackField = {
      * שאר המותרים: מחרוזת (או `''`). תמיד פרימיטיב — לא `File`.
      */
     type?: feedbackFieldType
-    /** הודעות ולידציה מ־`feedbackLocale` (`validation*`) */
+    /**
+     * ולידציה נייטיבית. ב־`form`, אחרי עזיבת שדה לא תקין ההודעה נשארת מתחתיו
+     * עד לערך תקין; בשליחה נבדקים כל השדות. טקסט מ־`feedbackLocale` (`validation*`).
+     */
     required?: boolean
     default?: any
     placeholder?: string
@@ -331,6 +334,12 @@ export type FeedbackObject = {
     /**
      * כמה שדות. אישור → `{ [field.name]: פרימיטיב מתואם }`. ביטול / X / Esc → `null`.
      * ראו `feedbackField` לטיפוסים המותרים / checkbox / number / select / `name`.
+     *
+     * Enter בשדה טקסט או במתג עובר לשדה הבא, ובשדה האחרון שולח.
+     * ב־`textarea` Enter יורד שורה. ב־`select` Enter פותח את הרשימה. בשניהם Enter לא שולח.
+     * Ctrl+Enter או Cmd+Enter שולחים מכל שדה. ערך לא תקין לא סוגר.
+     * אחרי עזיבת שדה לא תקין מופיעה הודעה מתחתיו (`validation*`). ערך תקין מסיר אותה.
+     * מעבר לביטול או ל־X לא מציג הודעה. `prompt` לא כלול: שם Enter שולח, והבדיקה רק בשליחה.
      */
     form: (data: feedbackForm) => Promise<Record<string, string | number | boolean | undefined> | null>
     /**

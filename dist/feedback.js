@@ -288,20 +288,23 @@ var DialogManager = {
   },
   /**
    * @param {HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement} el
+   * @returns {string} הודעת המילון, או `''` אם תקין
    */
   applyConstraintMessage(el) {
     el.setCustomValidity("");
     const v = el.validity;
-    if (v.valid) return;
-    if (v.valueMissing) el.setCustomValidity(fbStrings.validationRequired);
-    else if (v.typeMismatch) el.setCustomValidity(fbStrings.validationType);
-    else if (v.rangeUnderflow) el.setCustomValidity(fbStrings.validationMin);
-    else if (v.rangeOverflow) el.setCustomValidity(fbStrings.validationMax);
-    else if (v.stepMismatch) el.setCustomValidity(fbStrings.validationStep);
-    else if (v.tooShort) el.setCustomValidity(fbStrings.validationTooShort);
-    else if (v.tooLong) el.setCustomValidity(fbStrings.validationTooLong);
-    else if (v.patternMismatch) el.setCustomValidity(fbStrings.validationPattern);
-    else el.setCustomValidity(fbStrings.validationType);
+    if (v.valid) return "";
+    let message = fbStrings.validationType;
+    if (v.valueMissing) message = fbStrings.validationRequired;
+    else if (v.typeMismatch) message = fbStrings.validationType;
+    else if (v.rangeUnderflow) message = fbStrings.validationMin;
+    else if (v.rangeOverflow) message = fbStrings.validationMax;
+    else if (v.stepMismatch) message = fbStrings.validationStep;
+    else if (v.tooShort) message = fbStrings.validationTooShort;
+    else if (v.tooLong) message = fbStrings.validationTooLong;
+    else if (v.patternMismatch) message = fbStrings.validationPattern;
+    el.setCustomValidity(message);
+    return message;
   },
   /**
    * @param {HTMLFormElement} formEl
@@ -314,6 +317,59 @@ var DialogManager = {
       }
     }
     return formEl.reportValidity();
+  },
+  /**
+   * @param {HTMLFormElement} formEl
+   * @returns {(HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement)[]}
+   */
+  formControls(formEl) {
+    const controls = [];
+    for (const el of formEl.elements) {
+      if (el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement || el instanceof HTMLSelectElement) {
+        controls.push(el);
+      }
+    }
+    return controls;
+  },
+  /**
+   * שורת הסבר מתחת לשדה. לא `reportValidity` — הבועה מחזירה את הפוקוס לשדה.
+   * @param {HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement} control
+   * @param {boolean} reveal
+   */
+  syncFieldHint(control, reveal) {
+    const message = DialogManager.applyConstraintMessage(control);
+    const field = control.closest(".fb-form-field");
+    const errorEl = field ? field.querySelector(".fb-field-error") : null;
+    if (!reveal || !message) {
+      if (!reveal) control.setCustomValidity("");
+      if (errorEl instanceof HTMLElement) {
+        errorEl.textContent = "";
+        errorEl.hidden = true;
+      }
+      control.removeAttribute("aria-invalid");
+      control.removeAttribute("aria-describedby");
+      return;
+    }
+    if (errorEl instanceof HTMLElement) {
+      errorEl.textContent = message;
+      errorEl.hidden = false;
+      control.setAttribute("aria-describedby", errorEl.id);
+    }
+    control.setAttribute("aria-invalid", "true");
+  },
+  /**
+   * כל שדה לא תקין, גם בלי ביקור. אחרי זה `reportValidity` ממקד את הראשון.
+   * @param {HTMLFormElement} formEl
+   */
+  revealFormErrors(formEl) {
+    for (const el of DialogManager.formControls(formEl)) {
+      if (DialogManager.applyConstraintMessage(el)) {
+        el.dataset.fbRevealed = "1";
+        DialogManager.syncFieldHint(el, true);
+      } else if (el.dataset.fbRevealed === "1") {
+        DialogManager.syncFieldHint(el, true);
+      }
+    }
   },
   selectOption(opt) {
     if (typeof opt === "string") return { value: opt, text: opt };
@@ -781,6 +837,7 @@ var DialogManager = {
           const id = `fb-input-${name}`;
           const autofocus = index === 0;
           const required = !!field.required;
+          const enterKeyHint = type === "textarea" ? "enter" : index === fields.length - 1 && type !== "select" ? "done" : "next";
           if (type === "checkbox") {
             const input = fbEl("input", {
               className: "fb-form-switch-input",
@@ -788,7 +845,8 @@ var DialogManager = {
               name,
               type: "checkbox",
               required,
-              autofocus
+              autofocus,
+              enterkeyhint: enterKeyHint
             });
             input.checked = !!field.default;
             formEl.append(fbEl("div", { className: "fb-form-field" }, [
@@ -798,7 +856,8 @@ var DialogManager = {
                   input,
                   fbEl("span", { className: "fb-form-switch-track", "aria-hidden": "true" })
                 ])
-              ])
+              ]),
+              fbEl("p", { id: `fb-error-${name}`, className: "fb-field-error", hidden: true })
             ]));
             return;
           }
@@ -810,7 +869,8 @@ var DialogManager = {
               id,
               name,
               required,
-              autofocus
+              autofocus,
+              enterkeyhint: enterKeyHint
             });
             if (field.placeholder !== void 0) control.setAttribute("placeholder", String(field.placeholder));
             if (field.default !== void 0) control.value = String(field.default);
@@ -820,7 +880,8 @@ var DialogManager = {
               id,
               name,
               required,
-              autofocus
+              autofocus,
+              enterkeyhint: enterKeyHint
             });
             if (field.default === void 0) {
               const blank = fbEl("option", { value: "", text: "" });
@@ -843,13 +904,18 @@ var DialogManager = {
               name,
               type,
               required,
-              autofocus
+              autofocus,
+              enterkeyhint: enterKeyHint
             });
             if (field.default !== void 0) control.value = String(field.default);
             if (field.placeholder !== void 0) control.setAttribute("placeholder", String(field.placeholder));
             DialogManager.applyInputLimits(control, field);
           }
-          formEl.append(fbEl("div", { className: "fb-form-field" }, [label, control]));
+          formEl.append(fbEl("div", { className: "fb-form-field" }, [
+            label,
+            control,
+            fbEl("p", { id: `fb-error-${name}`, className: "fb-field-error", hidden: true })
+          ]));
         });
         formEl.append(fbEl("div", { className: "fb-dialog-buttons" }, [
           fbEl("button", {
@@ -870,15 +936,57 @@ var DialogManager = {
         const formEl = fbQ(dialog, "form", "#fb-dynamic-form");
         const btnCancel = fbQ(dialog, "button", "#fb-btn-cancel");
         btnCancel.onclick = () => close(null);
-        formEl.addEventListener("input", (e) => {
+        const onFieldEdit = (e) => {
           const t = e.target;
-          if (t instanceof HTMLInputElement || t instanceof HTMLTextAreaElement || t instanceof HTMLSelectElement) {
-            t.setCustomValidity("");
+          if (!(t instanceof HTMLInputElement || t instanceof HTMLTextAreaElement || t instanceof HTMLSelectElement)) return;
+          if (t.dataset.fbRevealed === "1") DialogManager.syncFieldHint(t, true);
+          else t.setCustomValidity("");
+        };
+        formEl.addEventListener("input", onFieldEdit);
+        formEl.addEventListener("change", onFieldEdit);
+        formEl.addEventListener("focusout", (e) => {
+          const t = e.target;
+          if (!(t instanceof HTMLInputElement || t instanceof HTMLTextAreaElement || t instanceof HTMLSelectElement)) return;
+          setTimeout(() => {
+            if (!dialog.isConnected || dialog.classList.contains("fb-closing")) return;
+            const active = document.activeElement;
+            if (active instanceof Element && (active.closest("#fb-btn-cancel") || active.closest(".fb-dialog-close"))) return;
+            if (!DialogManager.applyConstraintMessage(t)) {
+              if (t.dataset.fbRevealed === "1") DialogManager.syncFieldHint(t, true);
+              else t.setCustomValidity("");
+              return;
+            }
+            t.dataset.fbRevealed = "1";
+            DialogManager.syncFieldHint(t, true);
+          }, 0);
+        });
+        formEl.addEventListener("keydown", (e) => {
+          if (e.key !== "Enter" || e.isComposing || e.keyCode === 229) return;
+          const target = e.target;
+          if (!(target instanceof HTMLElement) || target instanceof HTMLButtonElement) return;
+          if (e.ctrlKey || e.metaKey) {
+            e.preventDefault();
+            formEl.requestSubmit();
+            return;
           }
+          if (target instanceof HTMLTextAreaElement || target instanceof HTMLSelectElement) return;
+          if (!(target instanceof HTMLInputElement)) return;
+          if (e.altKey || e.shiftKey) {
+            e.preventDefault();
+            return;
+          }
+          const controls = DialogManager.formControls(formEl);
+          const index = controls.indexOf(target);
+          if (index < 0) return;
+          e.preventDefault();
+          const nextControl = controls[index + 1];
+          if (nextControl) nextControl.focus();
+          else formEl.requestSubmit();
         });
         formEl.addEventListener("submit", (e) => {
           e.preventDefault();
-          if (!DialogManager.reportFormValidity(formEl)) return;
+          DialogManager.revealFormErrors(formEl);
+          if (!formEl.reportValidity()) return;
           const formData = new FormData(formEl);
           fbQA(formEl, "input", '[type="checkbox"]').forEach((cb) => {
             if (cb.name) formData.set(cb.name, cb.checked ? "true" : "false");
