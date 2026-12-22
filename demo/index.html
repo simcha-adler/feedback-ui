@@ -58,6 +58,72 @@
             --demo-shadow: 0 1px 2px rgb(0 0 0 / 35%), 0 16px 40px rgb(0 0 0 / 25%);
         }
 
+        @media (prefers-contrast: more) {
+            :root,
+            html[data-fb-theme="light"] {
+                --demo-muted: #475569;
+                --demo-border: #64748b;
+            }
+        }
+
+        @media (prefers-contrast: more) and (prefers-color-scheme: dark) {
+            :root {
+                --demo-muted: #cbd5e1;
+                --demo-border: #94a3b8;
+            }
+        }
+
+        @media (prefers-contrast: more) {
+            html[data-fb-theme="dark"] {
+                --demo-muted: #cbd5e1;
+                --demo-border: #94a3b8;
+            }
+        }
+
+        html[data-fb-contrast="more"] {
+            --demo-muted: #475569;
+            --demo-border: #64748b;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            html[data-fb-contrast="more"]:not([data-fb-theme="light"]) {
+                --demo-muted: #cbd5e1;
+                --demo-border: #94a3b8;
+            }
+        }
+
+        html[data-fb-theme="dark"][data-fb-contrast="more"] {
+            --demo-muted: #cbd5e1;
+            --demo-border: #94a3b8;
+        }
+
+        html[data-fb-theme="light"][data-fb-contrast="more"] {
+            --demo-muted: #475569;
+            --demo-border: #64748b;
+        }
+
+        html[data-fb-contrast="normal"] {
+            --demo-muted: #64748b;
+            --demo-border: #e2e8f0;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            html[data-fb-contrast="normal"]:not([data-fb-theme="light"]) {
+                --demo-muted: #94a3b8;
+                --demo-border: #243044;
+            }
+        }
+
+        html[data-fb-theme="dark"][data-fb-contrast="normal"] {
+            --demo-muted: #94a3b8;
+            --demo-border: #243044;
+        }
+
+        html[data-fb-theme="light"][data-fb-contrast="normal"] {
+            --demo-muted: #64748b;
+            --demo-border: #e2e8f0;
+        }
+
         * { box-sizing: border-box; }
 
         body {
@@ -146,6 +212,7 @@
 
         .demo-tools {
             display: flex;
+            flex-wrap: wrap;
             gap: 0.5rem;
             flex-shrink: 0;
         }
@@ -250,10 +317,11 @@
             <div class="demo-tools">
                 <button type="button" id="demo-dir-toggle" class="demo-tool">LTR</button>
                 <button type="button" id="demo-theme-toggle" class="demo-tool">מערכת</button>
+                <button type="button" id="demo-contrast-toggle" class="demo-tool">ניגודיות</button>
             </div>
         </header>
 
-        <p class="demo-note"><strong>מה רואים כאן.</strong> כל כפתור מפעיל את הספרייה כמו בדף HTML רגיל. כיוון העמוד וערכת הנושא חלים גם על הדיאלוגים.</p>
+        <p class="demo-note"><strong>מה רואים כאן.</strong> כל כפתור מפעיל את הספרייה כמו בדף HTML רגיל. כיוון העמוד, ערכת הנושא והניגודיות חלים גם על הדיאלוגים.</p>
 
         <section class="demo-section">
             <h2>שימוש בסיסי</h2>

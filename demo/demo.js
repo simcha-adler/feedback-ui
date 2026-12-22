@@ -25,6 +25,20 @@ document.getElementById('demo-theme-toggle').addEventListener('click', () => {
     }
 });
 
+document.getElementById('demo-contrast-toggle').addEventListener('click', () => {
+    const html = document.documentElement;
+    const cur = html.getAttribute('data-fb-contrast');
+    const next = cur === 'more' ? 'normal' : cur === 'normal' ? '' : 'more';
+    const btn = document.getElementById('demo-contrast-toggle');
+    if (next) {
+        html.setAttribute('data-fb-contrast', next);
+        btn.textContent = next === 'more' ? 'יותר' : 'רגיל';
+    } else {
+        html.removeAttribute('data-fb-contrast');
+        btn.textContent = 'ניגודיות';
+    }
+});
+
 // --- דיאלוגים: קבוצה 1 (שימושים בסיסיים והתאמות אישיות) ---
 
 document.getElementById('simpalert1').addEventListener('click', async () => {

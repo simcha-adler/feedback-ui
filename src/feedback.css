@@ -19,6 +19,8 @@
     --fb-z-index: 9999;
     --fb-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
     --fb-focus-ring: 0 0 0 3px color-mix(in srgb, var(--fb-primary) 35%, transparent);
+    --fb-focus-ring-invalid: 0 0 0 3px color-mix(in srgb, var(--fb-danger) 35%, transparent);
+    --fb-toast-close-opacity: 0.8;
     --fb-duration: 0.2s;
     --fb-shift: 10px;
     --fb-dialog-max: 400px;
@@ -35,9 +37,11 @@
     --fb-switch-pad: 0.125rem;
     --fb-switch-border: 1px;
     --fb-switch-thumb-size: calc(var(--fb-switch-height) - (2 * var(--fb-switch-pad)) - (2 * var(--fb-switch-border)));
-    --fb-switch-off: var(--fb-bg);
+    --fb-switch-off: var(--fb-border);
     --fb-switch-on: var(--fb-primary);
-    --fb-switch-thumb: var(--fb-on-solid);
+    --fb-switch-thumb-off: var(--fb-text);
+    --fb-switch-thumb-on: var(--fb-on-solid);
+    --fb-switch-thumb-shadow: 0 1px 2px rgb(0 0 0 / 0.18);
 
     color-scheme: light;
     font-family: var(--fb-font);
@@ -102,6 +106,133 @@
 [data-fb-theme="light"] .fb-container.fb-close-on-backdrop,
 .fb-container.fb-close-on-backdrop[data-fb-theme="light"] {
     --fb-backdrop: rgb(0 0 0 / 0.14);
+}
+
+/* ניגודיות מוגברת: רק טוקנים. forced-colors מחליף צבעים בעצמו. */
+@media (prefers-contrast: more) and (forced-colors: none) {
+    .fb-container,
+    [data-fb-theme="light"] .fb-container,
+    .fb-container[data-fb-theme="light"] {
+        --fb-muted: #475569;
+        --fb-border: #64748b;
+        --fb-focus-ring: 0 0 0 3px var(--fb-primary);
+        --fb-focus-ring-invalid: 0 0 0 3px var(--fb-danger);
+        --fb-toast-close-opacity: 1;
+    }
+}
+
+@media (prefers-contrast: more) and (forced-colors: none) and (prefers-color-scheme: dark) {
+    .fb-container {
+        --fb-muted: #cbd5e1;
+        --fb-border: #94a3b8;
+        --fb-focus-ring: 0 0 0 3px #93c5fd;
+        --fb-focus-ring-invalid: 0 0 0 3px #f87171;
+        --fb-toast-close-opacity: 1;
+    }
+}
+
+@media (prefers-contrast: more) and (forced-colors: none) {
+    [data-fb-theme="light"] .fb-container,
+    .fb-container[data-fb-theme="light"] {
+        --fb-muted: #475569;
+        --fb-border: #64748b;
+        --fb-focus-ring: 0 0 0 3px var(--fb-primary);
+        --fb-focus-ring-invalid: 0 0 0 3px var(--fb-danger);
+        --fb-toast-close-opacity: 1;
+    }
+
+    [data-fb-theme="dark"] .fb-container,
+    .fb-container[data-fb-theme="dark"] {
+        --fb-muted: #cbd5e1;
+        --fb-border: #94a3b8;
+        --fb-focus-ring: 0 0 0 3px #93c5fd;
+        --fb-focus-ring-invalid: 0 0 0 3px #f87171;
+        --fb-toast-close-opacity: 1;
+    }
+}
+
+[data-fb-contrast="more"] .fb-container,
+.fb-container[data-fb-contrast="more"] {
+    --fb-muted: #475569;
+    --fb-border: #64748b;
+    --fb-focus-ring: 0 0 0 3px var(--fb-primary);
+    --fb-focus-ring-invalid: 0 0 0 3px var(--fb-danger);
+    --fb-toast-close-opacity: 1;
+}
+
+@media (prefers-color-scheme: dark) {
+    [data-fb-contrast="more"] .fb-container,
+    .fb-container[data-fb-contrast="more"] {
+        --fb-muted: #cbd5e1;
+        --fb-border: #94a3b8;
+        --fb-focus-ring: 0 0 0 3px #93c5fd;
+        --fb-focus-ring-invalid: 0 0 0 3px #f87171;
+        --fb-toast-close-opacity: 1;
+    }
+}
+
+[data-fb-theme="light"][data-fb-contrast="more"] .fb-container,
+[data-fb-theme="light"] .fb-container[data-fb-contrast="more"],
+[data-fb-contrast="more"] .fb-container[data-fb-theme="light"],
+.fb-container[data-fb-theme="light"][data-fb-contrast="more"] {
+    --fb-muted: #475569;
+    --fb-border: #64748b;
+    --fb-focus-ring: 0 0 0 3px var(--fb-primary);
+    --fb-focus-ring-invalid: 0 0 0 3px var(--fb-danger);
+    --fb-toast-close-opacity: 1;
+}
+
+[data-fb-theme="dark"][data-fb-contrast="more"] .fb-container,
+[data-fb-theme="dark"] .fb-container[data-fb-contrast="more"],
+[data-fb-contrast="more"] .fb-container[data-fb-theme="dark"],
+.fb-container[data-fb-theme="dark"][data-fb-contrast="more"] {
+    --fb-muted: #cbd5e1;
+    --fb-border: #94a3b8;
+    --fb-focus-ring: 0 0 0 3px #93c5fd;
+    --fb-focus-ring-invalid: 0 0 0 3px #f87171;
+    --fb-toast-close-opacity: 1;
+}
+
+[data-fb-contrast="normal"] .fb-container,
+.fb-container[data-fb-contrast="normal"] {
+    --fb-muted: #64748b;
+    --fb-border: #cbd5e1;
+    --fb-focus-ring: 0 0 0 3px color-mix(in srgb, var(--fb-primary) 35%, transparent);
+    --fb-focus-ring-invalid: 0 0 0 3px color-mix(in srgb, var(--fb-danger) 35%, transparent);
+    --fb-toast-close-opacity: 0.8;
+}
+
+@media (prefers-color-scheme: dark) {
+    [data-fb-contrast="normal"] .fb-container,
+    .fb-container[data-fb-contrast="normal"] {
+        --fb-muted: #94a3b8;
+        --fb-border: #334155;
+        --fb-focus-ring: 0 0 0 3px color-mix(in srgb, var(--fb-primary) 35%, transparent);
+        --fb-focus-ring-invalid: 0 0 0 3px color-mix(in srgb, var(--fb-danger) 35%, transparent);
+        --fb-toast-close-opacity: 0.8;
+    }
+}
+
+[data-fb-theme="light"][data-fb-contrast="normal"] .fb-container,
+[data-fb-theme="light"] .fb-container[data-fb-contrast="normal"],
+[data-fb-contrast="normal"] .fb-container[data-fb-theme="light"],
+.fb-container[data-fb-theme="light"][data-fb-contrast="normal"] {
+    --fb-muted: #64748b;
+    --fb-border: #cbd5e1;
+    --fb-focus-ring: 0 0 0 3px color-mix(in srgb, var(--fb-primary) 35%, transparent);
+    --fb-focus-ring-invalid: 0 0 0 3px color-mix(in srgb, var(--fb-danger) 35%, transparent);
+    --fb-toast-close-opacity: 0.8;
+}
+
+[data-fb-theme="dark"][data-fb-contrast="normal"] .fb-container,
+[data-fb-theme="dark"] .fb-container[data-fb-contrast="normal"],
+[data-fb-contrast="normal"] .fb-container[data-fb-theme="dark"],
+.fb-container[data-fb-theme="dark"][data-fb-contrast="normal"] {
+    --fb-muted: #94a3b8;
+    --fb-border: #334155;
+    --fb-focus-ring: 0 0 0 3px color-mix(in srgb, var(--fb-primary) 35%, transparent);
+    --fb-focus-ring-invalid: 0 0 0 3px color-mix(in srgb, var(--fb-danger) 35%, transparent);
+    --fb-toast-close-opacity: 0.8;
 }
 
 /*================================
@@ -444,7 +575,7 @@ textarea.fb-form-input {
 
 .fb-form-input[aria-invalid='true']:focus {
     border-color: var(--fb-danger);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--fb-danger) 35%, transparent);
+    box-shadow: var(--fb-focus-ring-invalid);
 }
 
 .fb-form-switch:has(.fb-form-switch-input[aria-invalid='true']) .fb-form-switch-track {
@@ -506,7 +637,8 @@ textarea.fb-form-input {
         inline-size: var(--fb-switch-thumb-size);
         block-size: var(--fb-switch-thumb-size);
         border-radius: var(--fb-switch-thumb-size);
-        background: var(--fb-switch-thumb);
+        background: var(--fb-switch-thumb-off);
+        box-shadow: var(--fb-switch-thumb-shadow);
         transition: translate var(--fb-duration) ease;
     }
 }
@@ -517,6 +649,7 @@ textarea.fb-form-input {
 
     &::after {
         translate: calc((var(--fb-switch-width) - var(--fb-switch-height)) * var(--fb-switch-shift)) 0;
+        background: var(--fb-switch-thumb-on);
     }
 }
 
@@ -786,7 +919,7 @@ textarea.fb-form-input {
     font-size: 1.125rem;
     line-height: 1;
     cursor: pointer;
-    opacity: 0.8;
+    opacity: var(--fb-toast-close-opacity);
 }
 
 .fb-toast-close:hover,

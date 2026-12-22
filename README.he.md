@@ -425,6 +425,12 @@ await Feedback.form({
 - ברירת מחדל: לפי `prefers-color-scheme`.
 - כפייה: `data-fb-theme="dark"` או `"light"` על `.fb-container` או על כל אב (`html` / `body`).
 
+### ניגודיות
+
+- ברירת מחדל: העיצוב הרגיל. אם המערכת מבקשת יותר ניגודיות (`prefers-contrast: more`), הספרייה מחזקת גבול, טקסט משני וטבעת פוקוס דרך אותם משתני CSS.
+- כפייה: `data-fb-contrast="more"` או `"normal"` על `.fb-container` או על כל אב (`html` / `body`). `"normal"` משאיר את העיצוב הרגיל גם כשהמערכת ביקשה יותר ניגודיות.
+- `forced-colors` (ערכות ניגודיות של Windows) נשאר לפי צבעי המערכת, בלי הפלטה הזו.
+
 ---
 
 ## איך זה מתחבר לשאר

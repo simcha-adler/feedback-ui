@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.6.0
+
+- ניגודיות: `prefers-contrast: more` מחזק גבול, טקסט משני וטבעת פוקוס. `data-fb-contrast="more"` או `"normal"` על `.fb-container` או אב כופה. `forced-colors` נשאר על צבעי המערכת.
+- מתג כבוי: המסילה בצבע הגבול, והעיגול בצבע הטקסט עם צל קל. במצב דולק העיגול נשאר בהיר.
+
 ## 1.5.0
 
 - `form`: Enter בשדה טקסט או במתג עובר לשדה הבא, ובשדה האחרון שולח. ב־`textarea` Enter יורד שורה. ב־`select` Enter פותח את הרשימה. Ctrl+Enter ו־Cmd+Enter שולחים מכל שדה.

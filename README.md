@@ -425,6 +425,12 @@ There is no public `className` option.
 - Default: follows `prefers-color-scheme`.
 - Force a theme: `data-fb-theme="dark"` or `"light"` on `.fb-container` or any ancestor (`html` / `body`).
 
+### Contrast
+
+- Default: the regular design. If the system asks for more contrast (`prefers-contrast: more`), the library strengthens border, muted text, and the focus ring through the same CSS variables.
+- Force: `data-fb-contrast="more"` or `"normal"` on `.fb-container` or any ancestor (`html` / `body`). `"normal"` keeps the regular design even when the system asked for more contrast.
+- `forced-colors` (Windows contrast themes) stays on system colors, without this palette.
+
 ---
 
 ## How it compares

@@ -109,6 +109,7 @@ Feedback.* → DialogManager.* → createDialog → Promise
 
 - tokens רק תחת `.fb-container` (`--fb-primary`, `--fb-surface`, `--fb-duration`, …).
 - ערכת נושא: `@media (prefers-color-scheme: dark)` + `[data-fb-theme="dark"|"light"]` על `.fb-container` או אב.
+- ניגודיות: `@media (prefers-contrast: more) and (forced-colors: none)` + `[data-fb-contrast="more"|"normal"]` על `.fb-container` או אב. רק דריסת טוקנים (`--fb-border`, `--fb-muted`, `--fb-focus-ring`, `--fb-focus-ring-invalid`, `--fb-toast-close-opacity`). ברירת המחדל לא משתנה. `forced-colors` נשאר outline של `CanvasText`.
 - כפתורים: `.fb-btn` + `.fb-btn-{theme}`. `danger` ו־`error` אותו צבע.
 - nesting מותר (הקובץ כבר ככה). שמור על אותם שמות מחלקות שה־JS מציב.
 - `docs/archive/host-theme.neto.css` אינו חלק מהספרייה.
