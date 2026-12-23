@@ -17,7 +17,7 @@ MIT · ESM + IIFE · Standalone CSS · Light/dark theming · Native `<dialog>`
 - **Toasts above dialogs, not behind them.** Toasts live in a popover; while a dialog is open they move *inside* it, so they stay visible.
 - **Text only, no HTML injection.** Titles, messages, labels and toasts are rendered with `textContent`. There is no API that accepts HTML.
 - **Return values you can trust.** `confirm` is always `true` or `false` — including after X or Esc. `menu` can return `0`, `''` or `false`.
-- **One dialog at a time.** The rest wait in a queue. A held-down Enter key can't confirm the next dialog by accident.
+- **One dialog at a time.** The rest wait in a queue. The Enter key that opened a dialog does not confirm it. A held-down Enter key can't confirm the next dialog by accident.
 - **Backdrop clicks don't close by default.** Safe for destructive actions. Opt in per call with `closeOnBackdrop: true`.
 - **RTL and LTR from the document.** Logical CSS properties, `dir` comes from your page. Hebrew by default, English built in, any language via a dictionary.
 - **Per-call styling that doesn't leak.** `size` and `vars` apply to one dialog and disappear with it.
@@ -265,7 +265,7 @@ Allowed: `top-start` · `top-center` · `top-end` · `bottom-start` · `bottom-c
 
 ### Queue
 
-Only one dialog is on screen at a time. Additional calls are queued and appear after the previous one closes. A held-down Enter key (key repeat) never confirms the next dialog in the queue.
+Only one dialog is on screen at a time. Additional calls are queued and appear after the previous one closes. The Enter key that opened the dialog does not confirm it; only the next Enter does. A held-down Enter key (key repeat) never confirms the next dialog in the queue.
 
 `urgent: true` (object form only) shows this call now. If another dialog is open and not already closing, it is taken off the screen **without resolving** — typed field values stay on the element — and put back at the front of the queue. After the urgent dialog closes, the parked one is shown again. Two urgent calls in a row: the later one is on top (LIFO). There is still only one `showModal` at a time. Toasts are not dismissed; they may flicker while the open dialog is swapped.
 
@@ -445,7 +445,7 @@ There is no public `className` option.
 | Backdrop click | Doesn't close by default | n/a | Closes by default |
 | Dependencies | None | None | None |
 
-Beyond the table: Feedback has a built-in dialog queue with Enter-repeat protection, document-driven RTL, a built-in Hebrew/English dictionary with locale-based validation messages, and per-call `size`/`vars` that never leak to the next dialog.
+Beyond the table: Feedback has a built-in dialog queue with protection against the opening Enter and against Enter-repeat, document-driven RTL, a built-in Hebrew/English dictionary with locale-based validation messages, and per-call `size`/`vars` that never leak to the next dialog.
 
 ### When not to choose Feedback
 

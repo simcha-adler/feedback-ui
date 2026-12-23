@@ -111,6 +111,33 @@ const ScrollLock = {
     }
 };
 
+/**
+ * Enter לחוץ כרגע. capture על window, כדי לדעת אם דיאלוג נפתח באמצע לחיצה
+ * שהתחילה מחוץ לו. בלי זה אי אפשר לדעת בזמן `showModal`.
+ */
+let fbEnterHeld = false;
+/** בולע את שאר לחיצת ה־Enter שפתחה את הדיאלוג, עד `keyup`. */
+let fbSuppressOpeningEnter = false;
+
+window.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') fbEnterHeld = true;
+}, true);
+
+window.addEventListener('keyup', (e) => {
+    if (e.key !== 'Enter') return;
+    fbEnterHeld = false;
+    fbSuppressOpeningEnter = false;
+}, true);
+
+/**
+ * @param {KeyboardEvent} e
+ */
+function swallowOpeningEnter(e) {
+    if (!fbSuppressOpeningEnter || e.key !== 'Enter') return;
+    e.preventDefault();
+    e.stopPropagation();
+}
+
 const DialogQueue = {
     // משתני ניהול התור
     /**@type {FbDialog[]} */
@@ -156,6 +183,8 @@ const DialogQueue = {
             if (!dialog) return;
             this.isProcessing = true;
             dialog.classList.add('fb-opening');
+            // לפני showModal: הפוקוס עובר לדיאלוג, ושאר אותה לחיצת Enter עוד יגיע.
+            fbSuppressOpeningEnter = fbEnterHeld;
             try {
                 document.body.appendChild(dialog);
                 dialog.showModal();
@@ -555,11 +584,19 @@ const DialogManager = {
             });
 
             // Enter מוחזק (key-repeat) לא יאשר את הדיאלוג הבא בתור אחרי autofocus.
+            // אותה לחיצה שפתחה את הדיאלוג: keypress/click שלה נוצרים אחרי שהפוקוס כבר בפנים.
             dialog.addEventListener('keydown', (e) => {
-                if (e.key === 'Enter' && e.repeat) {
+                if (e.key !== 'Enter') return;
+                if (e.repeat || fbSuppressOpeningEnter) {
                     e.preventDefault();
                     e.stopPropagation();
                 }
+            }, true);
+            dialog.addEventListener('keypress', swallowOpeningEnter, true);
+            dialog.addEventListener('click', (e) => {
+                if (!fbSuppressOpeningEnter) return;
+                e.preventDefault();
+                e.stopPropagation();
             }, true);
 
             DialogQueue.push(dialog, options.urgent === true);

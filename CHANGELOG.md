@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.6.1
+
+- לחיצת Enter שפותחת דיאלוג לא מאשרת אותו. שאר אותה לחיצה נבלע עד שחרור המקש; Enter הבא מאשר כרגיל.
+
 ## 1.6.0
 
 - ניגודיות: `prefers-contrast: more` מחזק גבול, טקסט משני וטבעת פוקוס. `data-fb-contrast="more"` או `"normal"` על `.fb-container` או אב כופה. `forced-colors` נשאר על צבעי המערכת.

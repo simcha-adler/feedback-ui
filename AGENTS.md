@@ -95,6 +95,7 @@ Feedback.* → DialogManager.* → createDialog → Promise
 - `urgent` לא פותח שני `showModal`. חניה: בלי resolve / בלי `_fbForceClose`. `onRender` פעם אחת לצומת (`_fbRendered`).
 - `cancel` על `<dialog>`: `preventDefault` + `close(dismissValue)`. בלי זה אין אנימציה / אין resolve.
 - Enter חוזר (`e.repeat`) על הדיאלוג: `preventDefault` + `stopPropagation` ב־capture. אחרת autofocus מאשר את הדיאלוג הבא בתור.
+- לחיצת Enter שפותחת דיאלוג: `fbEnterHeld` ב־capture על `window`. לפני `showModal`, אם Enter עדיין לחוץ — `fbSuppressOpeningEnter`. על הדיאלוג ב־capture: `keydown`/`keypress` של Enter ו־`click` נבלעים עד `keyup` של אותו Enter. אחרת `keypress`/`click` של אותה לחיצה נוצרים אחרי שהפוקוס כבר על כפתור/שדה בדיאלוג. פתיחה בעכבר לא נחסמת. Enter הבא מאשר כרגיל.
 - backdrop: `pointerdown`+`pointerup` שניהם על `dialog` (לא `click` בלבד). בלי `closeOnBackdrop`: `fb-note`. עם הדגל: `close(dismissValue)`. כניסה ב־`fb-opening` (לא animation ברירת מחדל על הקופסה). להסיר `fb-opening`/`fb-note` ב־`animationend` של `.fb-dialog-box` (לא ילדים) ובכניסה ל־`close`.
 - אחרי סגירה: `ToastManager.releaseFrom(dialog)` לפני `remove` — אחרת הקונטיינר נמחק עם הדיאלוג.
 - בניית DOM: `fbEl` / `createElement` / `textContent`. אסור `innerHTML` לטקסט צרכן.

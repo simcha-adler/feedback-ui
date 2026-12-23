@@ -129,6 +129,21 @@ var ScrollLock = {
     this.saved = null;
   }
 };
+var fbEnterHeld = false;
+var fbSuppressOpeningEnter = false;
+window.addEventListener("keydown", (e) => {
+  if (e.key === "Enter") fbEnterHeld = true;
+}, true);
+window.addEventListener("keyup", (e) => {
+  if (e.key !== "Enter") return;
+  fbEnterHeld = false;
+  fbSuppressOpeningEnter = false;
+}, true);
+function swallowOpeningEnter(e) {
+  if (!fbSuppressOpeningEnter || e.key !== "Enter") return;
+  e.preventDefault();
+  e.stopPropagation();
+}
 var DialogQueue = {
   // משתני ניהול התור
   /**@type {FbDialog[]} */
@@ -174,6 +189,7 @@ var DialogQueue = {
       if (!dialog) return;
       this.isProcessing = true;
       dialog.classList.add("fb-opening");
+      fbSuppressOpeningEnter = fbEnterHeld;
       try {
         document.body.appendChild(dialog);
         dialog.showModal();
@@ -536,10 +552,17 @@ var DialogManager = {
         close(dismissValue);
       });
       dialog.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" && e.repeat) {
+        if (e.key !== "Enter") return;
+        if (e.repeat || fbSuppressOpeningEnter) {
           e.preventDefault();
           e.stopPropagation();
         }
+      }, true);
+      dialog.addEventListener("keypress", swallowOpeningEnter, true);
+      dialog.addEventListener("click", (e) => {
+        if (!fbSuppressOpeningEnter) return;
+        e.preventDefault();
+        e.stopPropagation();
       }, true);
       DialogQueue.push(dialog, options.urgent === true);
     });
